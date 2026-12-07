@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Application Assistant</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="saa-shell">
+    <header class="saa-header">
+      <div class="saa-brand">
+        <span class="saa-logo" aria-hidden="true">AI</span>
+        <div>
+          <h1>Smart Application Assistant</h1>
+          <p class="saa-subtitle">Live Navigation &amp; Academic Reminders</p>
+        </div>
+      </div>
+
+      <div class="saa-permission-bar">
+        <span id="permission-pill" class="pill pill-paused">Screen Access: Paused (Private)</span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button id="share-screen-btn" class="btn btn-secondary btn-xs" type="button" title="Open Google Meet-style screen share for UCCMS or external tabs">
+            Share Screen
+          </button>
+          <label class="toggle-wrap" title="Grant permission to analyze the currently visible screen">
+            <input type="checkbox" id="permission-toggle" />
+            <span>Allow</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="saa-goal-row">
+        <input
+          id="goal-input"
+          type="text"
+          value="Register for Fall courses"
+          placeholder="What are you trying to do? (e.g. UCCMS registration)"
+          aria-label="Current application goal"
+        />
+        <button id="analyze-btn" class="btn btn-primary" type="button">Analyze Screen</button>
+      </div>
+
+      <details class="vision-settings">
+        <summary>
+          <span>Vision AI Settings</span>
+          <span id="vision-status-badge" class="vision-badge">Checking...</span>
+        </summary>
+        <div class="vision-settings-body">
+          <p class="muted small">
+            For reading live external screens (like <strong>UCCMS</strong>) via pixel Vision, set
+            <code>GEMINI_API_KEY</code> / <code>OPENAI_API_KEY</code> on the server or paste a session-only key below:
+          </p>
+          <div class="form-row">
+            <select id="vision-provider">
+              <option value="gemini">Gemini Vision</option>
+              <option value="openai">OpenAI Vision</option>
+            </select>
+            <input id="vision-api-key" type="password" placeholder="Session-only API key (optional)" />
+          </div>
+        </div>
+      </details>
+    </header>
+
+    <nav class="saa-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="guide" role="tab" aria-selected="true">Guide</button>
+      <button class="tab-btn" data-tab="reminders" role="tab" aria-selected="false">
+        Reminders <span id="reminders-badge" class="badge">0</span>
+      </button>
+      <button class="tab-btn" data-tab="history" role="tab" aria-selected="false">History</button>
+    </nav>
+
+    <main class="saa-body">
+      <!-- TAB 1: LIVE GUIDE & CHATBOT -->
+      <section id="tab-guide" class="tab-panel active">
+        <div id="past-tip-banner" class="card card-tip hidden"></div>
+
+        <div id="step-card" class="card card-step">
+          <div class="step-meta">
+            <span id="step-badge" class="step-badge">Ready</span>
+            <span id="confidence-badge" class="confidence-badge hidden"></span>
+          </div>
+          <p id="step-summary" class="muted">
+            Toggle permission above and click <strong>Analyze Screen</strong> to receive step-by-step guidance for the visible page.
+          </p>
+          <div id="next-action-box" class="next-action-box hidden">
+            <div class="next-label">Next Step</div>
+            <div id="next-action-text" class="next-action-text"></div>
+            <div id="target-hint" class="target-hint"></div>
+          </div>
+
+          <div id="required-inputs-box" class="sub-box hidden">
+            <div class="sub-title">Information Required Here</div>
+            <ul id="required-inputs-list"></ul>
+          </div>
+
+          <div id="warnings-box" class="sub-box warnings hidden">
+            <div class="sub-title">Heads Up</div>
+            <ul id="warnings-list"></ul>
+          </div>
+
+          <div id="deadlines-box" class="sub-box hidden">
+            <div class="sub-title">Dates Found on Screen</div>
+            <div id="deadlines-list"></div>
+          </div>
+
+          <div id="step-actions" class="step-actions hidden">
+            <button id="highlight-btn" class="btn btn-secondary btn-sm" type="button">Highlight on Page</button>
+            <button id="save-activity-btn" class="btn btn-success btn-sm" type="button">Save Completed Activity</button>
+            <div class="feedback-group">
+              <button id="fb-helpful" class="btn-icon" type="button" title="Helpful">Helpful</button>
+              <button id="fb-unclear" class="btn-icon" type="button" title="Unclear">Unclear</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-chat">
+          <div class="sub-title">AI Query Assistant</div>
+          <div id="chat-log" class="chat-log">
+            <div class="chat-msg assistant">
+              Ask me anything about this portal, e.g. <em>"Where can I find course registration?"</em>
+            </div>
+          </div>
+          <form id="chat-form" class="chat-form">
+            <input
+              id="chat-input"
+              type="text"
+              placeholder="Ask a question..."
+              aria-label="Ask AI Query Assistant"
+            />
+            <button class="btn btn-primary btn-sm" type="submit">Ask</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 2: SMART REMINDERS -->
+      <section id="tab-reminders" class="tab-panel">
+        <form id="reminder-form" class="card form-stack">
+          <div class="sub-title">Add Academic Reminder</div>
+          <input id="rem-title" type="text" placeholder="e.g. Scholarship Renewal Deadline" required />
+          <div class="form-row">
+            <input id="rem-date" type="date" required />
+            <select id="rem-recurrence">
+              <option value="none">One-time</option>
+              <option value="semester">Every Semester</option>
+              <option value="annual">Every Year (Annual)</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-sm" type="submit">Schedule Reminder</button>
+        </form>
+
+        <div id="reminders-list" class="stack-list"></div>
+      </section>
+
+      <!-- TAB 3: PREVIOUS YEAR ACTIVITY HISTORY -->
+      <section id="tab-history" class="tab-panel">
+        <div class="card">
+          <div class="sub-title">Previous Year &amp; Completed Procedures</div>
+          <p class="muted small">
+            Saved workflows help you prepare documents and anticipate deadlines when similar registrations return next year.
+          </p>
+        </div>
+        <div id="history-list" class="stack-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+# Project State Memory
+
+**Project:** Smart Application Assistant — *An AI-Powered Live Website Navigation and Reminder System*  
+**Current Phase:** Working Prototype Implemented (Backend + Chrome Extension MV3 + Interactive Demo)  
+**Last Updated:** 2026-11-30  
+
+---
+
+## 1. Current Project Status
+
+| Area | Status | Notes |
+| :--- | :--- | :--- |
+| **Product Specification (`PRD.md`)** | Complete (Draft v1.0) | Covers all 6 abstract features, user journey, and NFRs. |
+| **System Architecture (`ARCHITECTURE.md`)** | Complete (Draft v1.0) | Defines Browser Extension (MV3) + Backend API + Reminder Engine + DB. |
+| **Design Spec (`DESIGN.md`)** | Complete (Draft v1.0) | Side Panel UI layout, data models, REST endpoints, structured AI schema. |
+| **Roadmap (`ROADMAP.md`)** | Complete (Draft v1.0) | Phases 0–4 defined with deliverables and exit criteria. |
+| **Project Rules (`RULES.md`)** | Complete (Draft v1.0) | Privacy, consent, PII redaction, AI grounding, and code quality rules. |
+| **Backend (`/backend`)** | Working Prototype | Pure Python 3 stdlib HTTP API + SQLite DB + PII redaction + Reminder Engine + LLM Gateway (offline heuristic + optional Gemini/OpenAI VLM). |
+| **Browser Extension (`/extension`)** | Working Prototype | Zero-build MV3 extension with Side Panel UI, Content Script DOM extractor/redactor/highlighter, and Background Service Worker. |
+| **Interactive Playground (`/demo`)** | Working Prototype | Split-screen **Agnes University Portal** + Google Meet–style **Live Screen Viewing Window (`getDisplayMedia`)** for external portals like **UCCMS** + embedded Side Panel UI at `/`. |
+| **Tests (`/tests`)** | Passing (7/7) | `python3 -m unittest discover -s tests -v` verifies redaction, permission gate, guidance flow, live screen-share frame analysis, Q&A, activity tracking, and annual reminder rollover. |
+
+---
+
+## 2. Core Product Scope (Canonical Reference)
+
+Derived directly from the Project Abstract:
+1. **Live Screen Understanding:** Permission-based analysis of visible website layout, fields, buttons, and instructions.
+2. **Step-by-Step Website Guidance:** Clear instructions on what to click, where to navigate, and what info to provide.
+3. **Application Filling Assistance:** Support for course registration, examination forms, scholarship applications, fee payments, and other online forms.
+4. **Smart Reminders and Notifications:** Timely alerts for registration dates, exam forms, assignments, fee payments, and deadlines.
+5. **Previous Year Activity Tracking:** Persisting academic schedules and completed procedures to assist in future academic cycles.
+6. **AI Query Assistant:** Conversational Q&A (e.g., *"Where can I find course registration?"*).
+
+---
+
+## 3. Architectural & Design Decisions Log
+
+| Date | Decision | Rationale | Status |
+| :--- | :--- | :--- | :--- |
+| 2026-11-30 | **Browser Extension (Manifest V3 Side Panel) + Backend Service** | Side panel keeps guidance visible alongside any website without obscuring UI; backend handles multimodal orchestration, persistent history, and scheduled reminders. | Proposed (Confirm in Phase 0) |
+| 2026-11-30 | **Hybrid Screen Understanding (Sanitized DOM + Viewport Screenshot)** | DOM provides exact element selectors/regions for highlighting and PII filtering; screenshot captures visual layout, icons, and canvas/CSS cues. | Proposed (Confirm in Phase 0) |
+| 2026-11-30 | **Ephemeral Screenshot Policy + Client-Side Redaction** | Protects student credentials, payment details, and personal data by never storing raw screenshots and masking sensitive inputs before transmission. | Mandatory (`RULES.md`) |
+| 2026-11-30 | **Advisory-Only Guidance (Human-in-the-Loop)** | Avoids unauthorized submissions or payments on critical academic/financial portals. | Mandatory (`RULES.md`) |
+| 2026-11-30 | **Pure Python 3 Stdlib Backend + Zero-Build MV3 Extension** | Host environment has Python 3.14.4 without Node/npm/pip, so prototype uses stdlib `http.server` + `sqlite3` + vanilla ES6/CSS, requiring zero external dependencies. | Implemented |
+| 2026-11-30 | **Dual-Mode LLM Gateway** | Supports live `GEMINI_API_KEY` / `OPENAI_API_KEY` multimodal calls plus a deterministic screen-grounded fallback so the prototype runs reliably offline. | Implemented |
+| 2026-12-07 | **GitHub Repository & Sync Workflow** | Created `https://github.com/heenasalma45-eng/smartapplicationassistant` and added rule in `RULES.md` to commit and push verified changes after every update. | Active |
+
+---
+
+## 4. Next Actions (Phase 2–4 Enhancements)
+
+1. Load `/extension` unpacked in Chrome/Edge and verify live `captureVisibleTab` + `chrome.notifications` across external university portals.
+2. Add user authentication/multi-user isolation if deploying beyond local single-user prototype.
+3. Expand cross-portal evaluation fixtures (shadow DOM, iframes, multi-page scholarship workflows).
+
+---
+
+## 5. Session Changelog
+
+- **2026-11-30:** Initialized project documentation (`PRD.md`, `ARCHITECTURE.md`, `DESIGN.md`, `ROADMAP.md`, `RULES.md`, `STATE_MEMORY.md`).
+- **2026-11-30:** Implemented working prototype (`backend/`, `extension/`, `demo/`, `tests/`, `README.md`) and verified 6/6 automated tests passing.
+- **2026-12-07:** Added Google Meet–style Live Screen Viewing Window (`getDisplayMedia`) for UCCMS/external tabs, updated tests (`7/7` passing), and linked GitHub repository `heenasalma45-eng/smartapplicationassistant`.

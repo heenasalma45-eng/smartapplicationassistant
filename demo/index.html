@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agnes University Portal — Smart Application Assistant Prototype</title>
+  <link rel="stylesheet" href="/demo/portal.css" />
+</head>
+<body>
+  <div class="playground">
+    <!-- LEFT: Simulated College Portal -->
+    <div class="portal-pane" id="portal-root">
+      <div class="demo-banner">
+        <div class="banner-top">
+          <span><strong>Smart Application Assistant:</strong> Live Viewing Window (UCCMS / External Screen) &amp; Portal Demo</span>
+          <div class="mode-switch" role="group" aria-label="Workspace Mode">
+            <button type="button" id="mode-screen-btn" class="mode-btn">Live Screen View (UCCMS)</button>
+            <button type="button" id="mode-portal-btn" class="mode-btn active">Agnes Portal Demo</button>
+          </div>
+        </div>
+        <div class="quick-nav">
+          <button type="button" data-nav="home">Portal Home</button>
+          <button type="button" data-nav="academics">Academics</button>
+          <button type="button" data-nav="calendar">Academic Calendar</button>
+          <button type="button" data-nav="login">Student Login</button>
+          <button type="button" data-nav="dashboard">Dashboard</button>
+          <button type="button" data-nav="course_registration">Course Reg</button>
+          <button type="button" data-nav="scholarship">Scholarship</button>
+          <button type="button" data-nav="fee_payment">Fee Pay</button>
+          <span class="nav-divider">|</span>
+          <button type="button" data-panel-tab="guide">Guide</button>
+          <button type="button" data-panel-tab="reminders">Reminders</button>
+          <button type="button" data-panel-tab="history">History</button>
+        </div>
+      </div>
+
+      <!-- Simulated Portal View -->
+      <div id="portal-viewport" class="portal-viewport"></div>
+
+      <!-- Google Meet-style Live Screen Viewing Window -->
+      <div id="viewing-window-pane" class="viewing-window-pane hidden">
+        <div class="meet-stage">
+          <video id="screen-video" autoplay playsinline muted class="hidden"></video>
+          <canvas id="screen-capture-canvas" class="hidden"></canvas>
+
+          <div id="meet-empty-state" class="meet-empty-state">
+            <div class="meet-icon" aria-hidden="true">🖥️</div>
+            <h2>Live Screen Viewing Window (Like Google Meet)</h2>
+            <p>
+              Share your <strong>UCCMS</strong> browser tab, application window, or full screen.
+              The AI assistant will view the live screen and guide you step-by-step on what to click and fill next.
+            </p>
+            <button type="button" id="btn-start-share" class="meet-btn-primary">
+              Share Screen (Select UCCMS Tab / Window)
+            </button>
+            <p class="meet-hint">
+              Tip: Choose <strong>Chrome Tab &rarr; UCCMS</strong> in the share picker for the sharpest text, then click
+              <strong>Analyze Screen</strong> or enable <strong>Auto-Guide</strong>.
+            </p>
+            <p id="share-error-msg" class="meet-error hidden"></p>
+          </div>
+
+          <div id="meet-live-badge" class="meet-live-badge hidden">
+            <span class="live-dot"></span>
+            <span id="meet-stream-label">Live Screen</span>
+          </div>
+        </div>
+
+        <div class="meet-controls">
+          <button type="button" id="btn-analyze-frame" class="meet-btn-primary" disabled>
+            Analyze Screen Now
+          </button>
+          <label class="meet-autoguide-toggle" title="Automatically capture and analyze the shared screen every 4 seconds">
+            <input type="checkbox" id="toggle-autoguide" disabled />
+            <span>Auto-Guide (4s)</span>
+          </label>
+          <input
+            type="text"
+            id="screen-user-note"
+            class="meet-note-input"
+            placeholder="Optional context (e.g. On UCCMS course registration page)"
+          />
+          <button type="button" id="btn-switch-share" class="meet-btn-secondary hidden">
+            Switch Screen
+          </button>
+          <button type="button" id="btn-stop-share" class="meet-btn-danger hidden">
+            Stop Sharing
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Embedded Extension Side Panel UI -->
+    <aside class="assistant-pane" aria-label="Smart Application Assistant Side Panel">
+      <iframe id="assistant-frame" src="/ext-ui/sidepanel.html" title="Smart Application Assistant Side Panel"></iframe>
+    </aside>
+  </div>
+
+  <script src="/shared/redactor.js"></script>
+  <script src="/demo/portal.js"></script>
+</body>
+</html>
