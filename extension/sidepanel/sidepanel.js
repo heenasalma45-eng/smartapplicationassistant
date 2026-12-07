@@ -268,6 +268,20 @@
 
   analyzeBtn.addEventListener("click", runAnalyzeScreen);
 
+  document.querySelectorAll(".preset-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      goalInput.value = chip.dataset.goal || "";
+      switchTab("guide");
+      if (state.permissionGranted) {
+        runAnalyzeScreen();
+      } else {
+        // Ask the UUCMS guide immediately in chat even before screen share starts
+        chatInput.value = `How do I complete ${chip.dataset.goal}?`;
+        chatForm.dispatchEvent(new Event("submit", { cancelable: true }));
+      }
+    });
+  });
+
   function renderStepCard(data) {
     stepBadge.textContent = `Step ${data.step_number || 1} • ${(data.detected_page_type || "page").replace(/_/g, " ")}`;
     confidenceBadge.textContent = `${Math.round((data.confidence || 0) * 100)}% confidence`;

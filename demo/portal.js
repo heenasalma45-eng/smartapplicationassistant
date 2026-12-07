@@ -696,7 +696,7 @@
               payload: {
                 ok: false,
                 error:
-                  "No live screen is shared yet. Click 'Share Screen (Select UCCMS Tab / Window)' in the Viewing Window first.",
+                  "No live screen is shared yet. Click '2. Share Screen (Select UUCMS Tab)' in the Viewing Window first.",
               },
             },
             "*"
@@ -710,8 +710,8 @@
             payload: {
               ok: true,
               source: "screen_share",
-              url: "screen://live-viewing-window",
-              page_title: portalState.streamLabel || "Live Shared Screen (UCCMS)",
+              url: "https://uucms.karnataka.gov.in/Login/Index_Eng",
+              page_title: portalState.streamLabel || "UUCMS Portal (Live Screen Share)",
               dom_elements: [],
               screenshot_base64: frameB64,
               user_note: screenUserNote ? screenUserNote.value.trim() : "",

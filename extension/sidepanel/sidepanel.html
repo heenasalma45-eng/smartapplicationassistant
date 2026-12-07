@@ -20,7 +20,7 @@
       <div class="saa-permission-bar">
         <span id="permission-pill" class="pill pill-paused">Screen Access: Paused (Private)</span>
         <div style="display:flex;align-items:center;gap:6px;">
-          <button id="share-screen-btn" class="btn btn-secondary btn-xs" type="button" title="Open Google Meet-style screen share for UCCMS or external tabs">
+          <button id="share-screen-btn" class="btn btn-secondary btn-xs" type="button" title="Open Google Meet-style screen share for UUCMS or external tabs">
             Share Screen
           </button>
           <label class="toggle-wrap" title="Grant permission to analyze the currently visible screen">
@@ -35,10 +35,19 @@
           id="goal-input"
           type="text"
           value="Register for Fall courses"
-          placeholder="What are you trying to do? (e.g. UCCMS registration)"
+          placeholder="What are you trying to do? (e.g. UUCMS exam fee)"
           aria-label="Current application goal"
         />
         <button id="analyze-btn" class="btn btn-primary" type="button">Analyze Screen</button>
+      </div>
+
+      <div class="uucms-presets" aria-label="Quick UUCMS Workflow Presets">
+        <span class="preset-label">UUCMS:</span>
+        <button type="button" class="preset-chip" data-goal="UUCMS Student Login and Dashboard">Login</button>
+        <button type="button" class="preset-chip" data-goal="UUCMS Course Registration (NEP/SEP)">Course Reg</button>
+        <button type="button" class="preset-chip" data-goal="UUCMS Exam Application and Fee Payment">Exam Fee</button>
+        <button type="button" class="preset-chip" data-goal="UUCMS Check Pending Payment Status">Pending Pay</button>
+        <button type="button" class="preset-chip" data-goal="UUCMS Results, Hall Ticket and SSP ID">Results / SSP</button>
       </div>
 
       <details class="vision-settings">
@@ -48,7 +57,7 @@
         </summary>
         <div class="vision-settings-body">
           <p class="muted small">
-            For reading live external screens (like <strong>UCCMS</strong>) via pixel Vision, set
+            For reading live external screens (like <strong>UUCMS</strong>) via pixel Vision, set
             <code>GEMINI_API_KEY</code> / <code>OPENAI_API_KEY</code> on the server or paste a session-only key below:
           </p>
           <div class="form-row">

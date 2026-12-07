@@ -9,7 +9,7 @@ from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 SENSITIVE_QUERY_KEYS = {"token", "auth", "session", "key", "code", "password", "secret", "sig"}
 
 SENSITIVE_FIELD_PATTERNS = re.compile(
-    r"(password|passwd|pwd|pin|otp|2fa|cvv|csc|card|cc[-_]|ssn|aadhaar|pan[-_]?no|routing|account[-_]?num)",
+    r"(password|passwd|pwd|pin|otp|2fa|captcha|cvv|csc|card|cc[-_]|ssn|aadhaar|pan[-_]?no|routing|account[-_]?num)",
     re.IGNORECASE,
 )
 

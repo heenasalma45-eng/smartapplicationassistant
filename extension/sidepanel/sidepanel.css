@@ -169,6 +169,34 @@ select:focus {
   font-size: 11px;
 }
 
+.uucms-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.preset-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.preset-chip {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.preset-chip:hover {
+  background: #dbeafe;
+}
+
 .vision-settings {
   border-top: 1px solid var(--border);
   padding-top: 6px;
@@ -340,6 +368,7 @@ select:focus {
   font-size: 14px;
   font-weight: 600;
   color: #0f172a;
+  white-space: pre-line;
 }
 
 .target-hint {

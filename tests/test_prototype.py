@@ -41,6 +41,13 @@ class RedactionTests(unittest.TestCase):
                 "label": "Card Number",
                 "value": "4111 2222 3333 4444",
             },
+            {
+                "el_id": "saa-3",
+                "tag": "input",
+                "input_type": "text",
+                "label": "Enter Security Captcha",
+                "value": "AB12C",
+            },
         ]
         cleaned = redaction.sanitize_dom_elements(elements)
         self.assertTrue(cleaned[0]["sensitive"])
@@ -49,6 +56,8 @@ class RedactionTests(unittest.TestCase):
         self.assertEqual(cleaned[0]["text"], "[REDACTED]")
         self.assertTrue(cleaned[1]["sensitive"])
         self.assertNotIn("value", cleaned[1])
+        self.assertTrue(cleaned[2]["sensitive"])
+        self.assertEqual(cleaned[2]["text"], "[REDACTED]")
 
 
 class ApiIntegrationTests(unittest.TestCase):
@@ -182,22 +191,73 @@ class ApiIntegrationTests(unittest.TestCase):
             "/api/v1/guidance/analyze",
             {
                 "permission_granted": True,
-                "goal": "Complete UCCMS course registration",
-                "url": "screen://live-viewing-window",
-                "page_title": "UCCMS Portal Tab",
+                "goal": "Complete UUCMS exam application and fee payment",
+                "url": "https://uucms.karnataka.gov.in/Login/Index_Eng",
+                "page_title": "UUCMS Portal Tab",
                 "dom_elements": [],
                 "screenshot_base64": fake_jpeg_b64,
-                "user_note": "Looking at UCCMS login screen",
+                "user_note": "Looking at UUCMS exam fee screen",
             },
         )
         self.assertEqual(status, 200)
-        self.assertEqual(resp["detected_page_type"], "live_screen_share")
-        self.assertIn("UCCMS", resp["next_action"])
+        self.assertEqual(resp["detected_page_type"], "uucms_live_guide")
+        self.assertIn("Proceed to Pay", resp["next_action"])
         self.assertFalse(resp["vision_active"])
         # Verify raw screenshot base64 is never persisted in session steps
         s_status, sess = self._req("GET", f"/api/v1/sessions/{resp['session_id']}")
         self.assertEqual(s_status, 200)
         self.assertNotIn("/9j/4AAQ", json.dumps(sess))
+
+    def test_uucms_login_dom_and_workflow_qa(self) -> None:
+        status, resp = self._req(
+            "POST",
+            "/api/v1/guidance/analyze",
+            {
+                "permission_granted": True,
+                "goal": "UUCMS Student Login and Course Registration",
+                "url": "https://uucms.karnataka.gov.in/Login/Index_Eng",
+                "page_title": "UUCMS - The Unified University & College Management System",
+                "dom_elements": [
+                    {"el_id": "saa-1", "tag": "input", "input_type": "radio", "label": "Student", "region": "center"},
+                    {"el_id": "saa-2", "tag": "input", "input_type": "password", "label": "Password", "region": "center"},
+                    {"el_id": "saa-3", "tag": "button", "role": "button", "text": "Login", "region": "center"},
+                ],
+            },
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(resp["detected_page_type"], "uucms_login")
+        self.assertIn("Captcha", resp["next_action"])
+
+        q_status, q_resp = self._req(
+            "POST",
+            "/api/v1/guidance/chat",
+            {
+                "goal": "UUCMS Exam Fee",
+                "page_title": "UUCMS Student Dashboard",
+                "question": "My UUCMS exam fee payment is pending, how do I check payment status?",
+                "dom_elements": [],
+            },
+        )
+        self.assertEqual(q_status, 200)
+        self.assertIn("Check Payment Status", q_resp["answer"])
+        self.assertEqual(q_resp["grounded_in"], "uucms_workflow_guide")
+
+    def test_generic_live_screen_share_without_uucms(self) -> None:
+        fake_jpeg_b64 = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP///w=="
+        status, resp = self._req(
+            "POST",
+            "/api/v1/guidance/analyze",
+            {
+                "permission_granted": True,
+                "goal": "Complete scholarship application",
+                "url": "screen://live-viewing-window",
+                "page_title": "External Scholarship Portal",
+                "dom_elements": [],
+                "screenshot_base64": fake_jpeg_b64,
+            },
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(resp["detected_page_type"], "live_screen_share")
 
     def test_reminder_create_and_annual_rollover(self) -> None:
         status, created = self._req(

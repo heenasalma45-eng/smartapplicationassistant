@@ -9,6 +9,12 @@ import urllib.error
 import urllib.request
 from typing import Any
 
+from .uucms_guide import (
+    analyze_uucms_dom_or_screen,
+    answer_uucms_query,
+    is_uucms_context,
+)
+
 
 DEADLINE_RE = re.compile(
     r"([A-Za-z0-9 ,/&()-]{3,55}?)\s*(?:deadline|due|closes?|last date|window)[:\s-]*([A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4}|\d{4}-\d{2}-\d{2})",
@@ -202,6 +208,12 @@ class LLMGateway:
                 "grounded_in": "current_screen",
             }
 
+        # Check UUCMS Karnataka workflow guide when in UUCMS context or asking UUCMS questions
+        if is_uucms_context("", page_title, goal, "", question) or "uucms" in q_lower or "ssp" in q_lower:
+            uucms_ans = answer_uucms_query(question, page_title)
+            if uucms_ans:
+                return uucms_ans
+
         # Check past activity history
         for act in past_activities:
             act_text = f"{act.get('title', '')} {act.get('category', '')} {' '.join(act.get('summary_steps', []))}".lower()
@@ -269,6 +281,21 @@ class LLMGateway:
         warnings: list[str] = []
         if error_el and error_el.get("text"):
             warnings.append(f"Visible page alert: {error_el['text']}")
+
+        # 0. UUCMS Karnataka specialized detection (login, screen-share guide, etc.)
+        uucms_res = analyze_uucms_dom_or_screen(
+            goal=goal,
+            page_url=page_url,
+            page_title=page_title,
+            dom_elements=dom_elements,
+            screenshot_base64=screenshot_base64,
+            user_note=user_note,
+        )
+        if uucms_res is not None:
+            uucms_res.setdefault("detected_deadlines", detected_deadlines)
+            uucms_res["warnings"] = list(dict.fromkeys(warnings + uucms_res.get("warnings", [])))
+            uucms_res["matching_past_activity"] = matching_past
+            return uucms_res
 
         # 1. Detect page type & choose next action from visible DOM
         has_password = any(str(el.get("input_type", "")).lower() == "password" for el in dom_elements)
@@ -473,8 +500,11 @@ class LLMGateway:
             {
                 "text": (
                     "You are Smart Application Assistant, an AI-powered live website navigation & application guide "
-                    "(including university portals like UCCMS, course registration, exams, scholarships, and fee payments). "
+                    "(specifically supporting Karnataka's UUCMS portal at uucms.karnataka.gov.in as well as university portals). "
                     "Analyze the shared screen image carefully (and any sanitized DOM nodes if provided). "
+                    "For UUCMS: recognize Student vs Admin login, Academics -> Course Registration (NEP/SEP/CBCS), "
+                    "Examination -> Exam Application Form -> Proceed to Pay, Check Payment Status for pending fees, Results/Revaluation, and SSP ID linking. "
+                    "Never attempt to solve or enter Captchas or passwords — instruct the user to enter Captchas/passwords directly. "
                     "Return strict JSON with keys: "
                     "screen_summary, detected_page_type, next_action, target_hint, target_element_id (string or null), "
                     "required_inputs (array of strings), detected_deadlines (array of {label,date}), warnings (array of strings), confidence (0-1). "
@@ -518,7 +548,8 @@ class LLMGateway:
             {
                 "type": "text",
                 "text": (
-                    "You are Smart Application Assistant guiding a user live on a website (such as UCCMS or a university portal). "
+                    "You are Smart Application Assistant guiding a user live on a website (such as Karnataka UUCMS at uucms.karnataka.gov.in or a university portal). "
+                    "Never solve or fill Captchas or passwords — tell the user to type them directly. "
                     "Look closely at the shared screen image and return strict JSON with keys: "
                     "screen_summary, detected_page_type, next_action, target_hint, target_element_id (or null), "
                     "required_inputs (array), detected_deadlines (array of {label,date}), warnings (array), confidence (0-1). "

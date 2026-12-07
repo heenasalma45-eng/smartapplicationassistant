@@ -194,6 +194,35 @@ def _seed_demo_records(conn: sqlite3.Connection, now_iso: str) -> None:
         ),
     )
 
+    act_uucms_id = "act-uucms-2025-exam"
+    conn.execute(
+        """
+        INSERT INTO academic_activities
+            (id, user_id, title, category, portal_domain, academic_term,
+             window_start, window_end, summary_steps, notes, completed_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            act_uucms_id,
+            DEFAULT_USER_ID,
+            "UUCMS Course Registration & Exam Fee Payment",
+            "exam_form",
+            "uucms.karnataka.gov.in",
+            "2025-2026",
+            (today - timedelta(days=190)).isoformat(),
+            (today - timedelta(days=175)).isoformat(),
+            json.dumps(
+                [
+                    "Log in at https://uucms.karnataka.gov.in/Login/Index_Eng as Student (enter Captcha manually).",
+                    "Open Academics -> Course Registration to verify NEP/SEP subjects.",
+                    "Open Examination -> Exam Application Form -> Proceed to Pay and download receipt.",
+                ]
+            ),
+            "Download the Fee Payment Receipt immediately; use Check Payment Status if transaction shows Pending.",
+            f"{(today - timedelta(days=175)).isoformat()}T15:20:00+00:00",
+        ),
+    )
+
     # Seed upcoming reminders so the Reminders tab is immediately meaningful
     reminders = [
         (

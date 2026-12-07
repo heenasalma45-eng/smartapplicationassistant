@@ -6,7 +6,7 @@
   "use strict";
 
   const SENSITIVE_FIELD_RE =
-    /(password|passwd|pwd|pin|otp|2fa|cvv|csc|card|cc[-_]|ssn|aadhaar|pan[-_]?no|routing|account[-_]?num)/i;
+    /(password|passwd|pwd|pin|otp|2fa|captcha|cvv|csc|card|cc[-_]|ssn|aadhaar|pan[-_]?no|routing|account[-_]?num)/i;
   const CARD_VALUE_RE = /\b(?:\d[ -]*?){13,19}\b/;
   const SSN_VALUE_RE = /\b\d{3}-\d{2}-\d{4}\b/;
   const HIGHLIGHT_ID = "saa-live-highlight-overlay";

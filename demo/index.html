@@ -12,9 +12,9 @@
     <div class="portal-pane" id="portal-root">
       <div class="demo-banner">
         <div class="banner-top">
-          <span><strong>Smart Application Assistant:</strong> Live Viewing Window (UCCMS / External Screen) &amp; Portal Demo</span>
+          <span><strong>Smart Application Assistant:</strong> Live Viewing Window (UUCMS / External Screen) &amp; Portal Demo</span>
           <div class="mode-switch" role="group" aria-label="Workspace Mode">
-            <button type="button" id="mode-screen-btn" class="mode-btn">Live Screen View (UCCMS)</button>
+            <button type="button" id="mode-screen-btn" class="mode-btn">Live Screen View (UUCMS)</button>
             <button type="button" id="mode-portal-btn" class="mode-btn active">Agnes Portal Demo</button>
           </div>
         </div>
@@ -45,17 +45,29 @@
 
           <div id="meet-empty-state" class="meet-empty-state">
             <div class="meet-icon" aria-hidden="true">🖥️</div>
-            <h2>Live Screen Viewing Window (Like Google Meet)</h2>
+            <h2>Live Screen Viewing Window (UUCMS — Like Google Meet)</h2>
             <p>
-              Share your <strong>UCCMS</strong> browser tab, application window, or full screen.
-              The AI assistant will view the live screen and guide you step-by-step on what to click and fill next.
+              Open <strong>UUCMS</strong> (<code>uucms.karnataka.gov.in</code>) in another tab, then share that tab
+              below. The assistant will watch your live screen and guide you step-by-step across Login, Course
+              Registration, Exam Forms, Fee Payments, and Results.
             </p>
-            <button type="button" id="btn-start-share" class="meet-btn-primary">
-              Share Screen (Select UCCMS Tab / Window)
-            </button>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+              <a
+                href="https://uucms.karnataka.gov.in/Login/Index_Eng"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="meet-btn-secondary"
+                style="text-decoration:none;display:inline-flex;align-items:center;"
+              >
+                1. Open UUCMS Portal ↗
+              </a>
+              <button type="button" id="btn-start-share" class="meet-btn-primary">
+                2. Share Screen (Select UUCMS Tab)
+              </button>
+            </div>
             <p class="meet-hint">
-              Tip: Choose <strong>Chrome Tab &rarr; UCCMS</strong> in the share picker for the sharpest text, then click
-              <strong>Analyze Screen</strong> or enable <strong>Auto-Guide</strong>.
+              Tip: Choose <strong>Chrome Tab &rarr; UUCMS</strong> in the share picker for crisp text, then click
+              <strong>Analyze Screen</strong> or enable <strong>Auto-Guide (4s)</strong>.
             </p>
             <p id="share-error-msg" class="meet-error hidden"></p>
           </div>
@@ -78,7 +90,7 @@
             type="text"
             id="screen-user-note"
             class="meet-note-input"
-            placeholder="Optional context (e.g. On UCCMS course registration page)"
+            placeholder="Optional context (e.g. On UUCMS course registration or exam fee screen)"
           />
           <button type="button" id="btn-switch-share" class="meet-btn-secondary hidden">
             Switch Screen

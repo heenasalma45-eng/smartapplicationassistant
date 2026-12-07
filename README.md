@@ -17,8 +17,9 @@ An AI-powered live website navigation, application form guidance, and academic r
    python3 -m backend.server
    ```
 2. Open **http://127.0.0.1:8000/** in your browser.
-3. Click **Live Screen View (UCCMS)** in the top bar (or **Share Screen** inside the Side Panel) to open the Google Meet–style viewing window, pick your **UCCMS** browser tab or application window, and enable **Auto-Guide (4s)** or click **Analyze Screen Now**.
-4. Or keep **Agnes Portal Demo** active and click **Analyze Screen** in the right-hand Assistant Side Panel to walk through Course Registration, Login, Examination, Scholarship, and Fee Payment workflows.
+3. Click **Live Screen View (UUCMS)** in the top bar (or **Share Screen** inside the Side Panel) to open the Google Meet–style viewing window, open **https://uucms.karnataka.gov.in/Login/Index_Eng** in another tab, select that tab in the screen share picker, and enable **Auto-Guide (4s)** or click **Analyze Screen Now** (or use the UUCMS quick preset chips in the Side Panel).
+4. Or load `/extension` unpacked in Chrome/Edge (`chrome://extensions`) to analyze **UUCMS (`uucms.karnataka.gov.in`)** directly via live DOM extraction + `captureVisibleTab` while automatically redacting passwords, Captchas, and card/UPI inputs.
+5. Or keep **Agnes Portal Demo** active and click **Analyze Screen** in the right-hand Assistant Side Panel to walk through Course Registration, Login, Examination, Scholarship, and Fee Payment workflows.
 
 ## Optional: Load as a Chrome / Edge Extension
 
