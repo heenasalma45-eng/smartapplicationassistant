@@ -123,7 +123,7 @@ def init_db(db_path: Path | None = None, seed_demo: bool = True) -> None:
                 INSERT INTO users (id, email, display_name, created_at)
                 VALUES (?, ?, ?, ?)
                 """,
-                (DEFAULT_USER_ID, "student@agnes.edu", "Demo Student", now),
+                (DEFAULT_USER_ID, "heena@uucms.edu", "Heena", now),
             )
 
             if seed_demo:
@@ -237,11 +237,11 @@ def _seed_demo_records(conn: sqlite3.Connection, now_iso: str) -> None:
         ),
         (
             "rem-exam-form",
-            None,
-            "End-Semester Examination Form Submission",
+            act_uucms_id,
+            "Semester End Examination Fee & Form",
             "exam_form",
-            (today + timedelta(days=12)).isoformat() + "T23:59:00+00:00",
-            json.dumps([14, 5, 1]),
+            (today + timedelta(days=7)).isoformat() + "T23:59:00+00:00",
+            json.dumps([14, 7, 1]),
             "semester",
             "scheduled",
         ),

@@ -3,109 +3,254 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agnes University Portal — Smart Application Assistant Prototype</title>
+  <title>UUCMS — Smart Application Assistant</title>
   <link rel="stylesheet" href="/demo/portal.css" />
 </head>
 <body>
-  <div class="playground">
-    <!-- LEFT: Simulated College Portal -->
-    <div class="portal-pane" id="portal-root">
-      <div class="demo-banner">
-        <div class="banner-top">
-          <span><strong>Smart Application Assistant:</strong> Live Viewing Window (UUCMS / External Screen) &amp; Portal Demo</span>
-          <div class="mode-switch" role="group" aria-label="Workspace Mode">
-            <button type="button" id="mode-screen-btn" class="mode-btn">Live Screen View (UUCMS)</button>
-            <button type="button" id="mode-portal-btn" class="mode-btn active">Agnes Portal Demo</button>
+  <div class="app-backdrop">
+    <div class="app-window" id="app-window">
+      <!-- TOP HEADER -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button type="button" class="uucms-logo-btn" id="logo-home-btn" title="Go to UUCMS Home">
+            <span class="uucms-crest" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="30" height="30" fill="none">
+                <circle cx="18" cy="18" r="16" fill="#fef3c7" stroke="#1e3a8a" stroke-width="2"/>
+                <path d="M18 7L27 11.5V19C27 24.5 23 28.5 18 30C13 28.5 9 24.5 9 19V11.5L18 7Z" fill="#1e3a8a"/>
+                <path d="M18 11L23 13.5V18.5C23 21.8 20.8 24.5 18 25.6C15.2 24.5 13 21.8 13 18.5V13.5L18 11Z" fill="#f59e0b"/>
+                <circle cx="18" cy="17.5" r="2.2" fill="#ffffff"/>
+              </svg>
+            </span>
+            <span class="uucms-wordmark">UUCMS</span>
+          </button>
+
+          <nav class="top-nav" aria-label="Primary UUCMS Navigation">
+            <button type="button" class="top-nav-btn active" data-view="home">
+              <span class="nav-ico" aria-hidden="true">🏠</span> Home
+            </button>
+            <button type="button" class="top-nav-btn" data-view="exams">
+              <span class="nav-ico" aria-hidden="true">📄</span> Exams
+            </button>
+            <button type="button" class="top-nav-btn" data-view="academics">
+              <span class="nav-ico" aria-hidden="true">🎓</span> Academics
+            </button>
+            <button type="button" class="top-nav-btn" data-view="services">
+              <span class="nav-ico" aria-hidden="true">👥</span> Student Services
+            </button>
+          </nav>
+        </div>
+
+        <div class="top-bar-right">
+          <button type="button" class="share-pill-btn" id="top-share-btn" title="Share live external UUCMS screen like Google Meet">
+            <span class="share-dot"></span>
+            <span id="top-share-label">Live Screen View</span>
+          </button>
+          <button type="button" class="avatar-btn" id="top-avatar-btn" title="Open Student Profile">H</button>
+        </div>
+      </header>
+
+      <!-- MAIN WORKSPACE BODY -->
+      <div class="workspace-shell">
+        <!-- LEFT DARK NAVY SIDEBAR -->
+        <aside class="sidebar" aria-label="Sidebar Navigation">
+          <div class="sidebar-group">
+            <button type="button" class="side-btn active" data-view="home">
+              <span class="side-ico">🏠</span>
+              <span>Dashboard</span>
+            </button>
+            <button type="button" class="side-btn" data-view="notifications">
+              <span class="side-ico">🔔</span>
+              <span>Notifications</span>
+              <span class="notif-badge" id="sidebar-notif-badge">3</span>
+            </button>
+            <button type="button" class="side-btn" data-view="announcements">
+              <span class="side-ico">📢</span>
+              <span>Announcements</span>
+            </button>
+            <button type="button" class="side-btn" data-view="updates">
+              <span class="side-ico">🖥️</span>
+              <span>Updates</span>
+            </button>
+            <button type="button" class="side-btn" data-view="settings">
+              <span class="side-ico">⚙️</span>
+              <span>Settings</span>
+            </button>
           </div>
-        </div>
-        <div class="quick-nav">
-          <button type="button" data-nav="home">Portal Home</button>
-          <button type="button" data-nav="academics">Academics</button>
-          <button type="button" data-nav="calendar">Academic Calendar</button>
-          <button type="button" data-nav="login">Student Login</button>
-          <button type="button" data-nav="dashboard">Dashboard</button>
-          <button type="button" data-nav="course_registration">Course Reg</button>
-          <button type="button" data-nav="scholarship">Scholarship</button>
-          <button type="button" data-nav="fee_payment">Fee Pay</button>
-          <span class="nav-divider">|</span>
-          <button type="button" data-panel-tab="guide">Guide</button>
-          <button type="button" data-panel-tab="reminders">Reminders</button>
-          <button type="button" data-panel-tab="history">History</button>
-        </div>
-      </div>
 
-      <!-- Simulated Portal View -->
-      <div id="portal-viewport" class="portal-viewport"></div>
+          <div class="sidebar-footer">
+            <button type="button" class="side-btn side-btn-subtle" data-view="history">
+              <span class="side-ico">🕒</span>
+              <span>Past History</span>
+            </button>
+            <button type="button" class="side-btn side-btn-subtle" data-view="login">
+              <span class="side-ico">🔐</span>
+              <span id="sidebar-login-label">Student Login</span>
+            </button>
+          </div>
+        </aside>
 
-      <!-- Google Meet-style Live Screen Viewing Window -->
-      <div id="viewing-window-pane" class="viewing-window-pane hidden">
-        <div class="meet-stage">
-          <video id="screen-video" autoplay playsinline muted class="hidden"></video>
-          <canvas id="screen-capture-canvas" class="hidden"></canvas>
+        <!-- CENTER PORTAL / LIVE VIEWING STAGE -->
+        <main class="center-stage" id="center-stage">
+          <!-- Recording / Live Viewing Floating Top Bar (Panel 2) -->
+          <div class="recording-bar hidden" id="recording-bar">
+            <div class="rec-timer-pill">
+              <span class="rec-dot"></span>
+              <span id="rec-timer-text">00:00</span>
+              <button type="button" class="rec-stop-mini" id="rec-stop-mini" title="Stop Guided / Live Session">■</button>
+            </div>
+            <div class="rec-status-pill" id="rec-status-pill">
+              <span class="rec-dot"></span>
+              <span id="rec-status-text">Recording started</span>
+            </div>
+            <div class="rec-actions-mini">
+              <button type="button" class="rec-action-btn" id="rec-analyze-now">Analyze Now</button>
+              <label class="rec-auto-wrap">
+                <input type="checkbox" id="rec-autoguide-chk" />
+                <span>Auto (4s)</span>
+              </label>
+            </div>
+          </div>
 
-          <div id="meet-empty-state" class="meet-empty-state">
-            <div class="meet-icon" aria-hidden="true">🖥️</div>
-            <h2>Live Screen Viewing Window (UUCMS — Like Google Meet)</h2>
-            <p>
-              Open <strong>UUCMS</strong> (<code>uucms.karnataka.gov.in</code>) in another tab, then share that tab
-              below. The assistant will watch your live screen and guide you step-by-step across Login, Course
-              Registration, Exam Forms, Fee Payments, and Results.
-            </p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-              <a
-                href="https://uucms.karnataka.gov.in/Login/Index_Eng"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="meet-btn-secondary"
-                style="text-decoration:none;display:inline-flex;align-items:center;"
-              >
-                1. Open UUCMS Portal ↗
-              </a>
-              <button type="button" id="btn-start-share" class="meet-btn-primary">
-                2. Share Screen (Select UUCMS Tab)
+          <!-- Dynamic Portal Views -->
+          <div id="portal-viewport" class="portal-viewport"></div>
+
+          <!-- Google Meet-style Live Screen Viewing Window -->
+          <div id="screen-share-stage" class="screen-share-stage hidden">
+            <div class="meet-video-frame">
+              <video id="screen-video" autoplay playsinline muted class="hidden"></video>
+              <canvas id="screen-capture-canvas" class="hidden"></canvas>
+
+              <div id="meet-empty-state" class="meet-empty-state">
+                <div class="meet-hero-icon" aria-hidden="true">🖥️</div>
+                <h2>Live UUCMS Screen Viewing Window</h2>
+                <p>
+                  Open <strong>https://uucms.karnataka.gov.in/Login/Index_Eng</strong> in another tab, then share it
+                  here just like Google Meet. The UUCMS Assistant will inspect every screen and guide your next click.
+                </p>
+                <div class="meet-cta-row">
+                  <a
+                    href="https://uucms.karnataka.gov.in/Login/Index_Eng"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-outline-light"
+                  >
+                    1. Open UUCMS Portal ↗
+                  </a>
+                  <button type="button" class="btn-primary-pill" id="btn-start-share">
+                    2. Share Screen (Select UUCMS Tab)
+                  </button>
+                </div>
+                <p id="share-error-msg" class="meet-error hidden"></p>
+              </div>
+            </div>
+
+            <div class="meet-bottom-bar">
+              <input
+                type="text"
+                id="screen-user-note"
+                class="meet-note-input"
+                placeholder="Optional note (e.g. On UUCMS exam fee payment page)"
+              />
+              <button type="button" class="btn-secondary-sm" id="btn-switch-share">Switch Tab</button>
+              <button type="button" class="btn-secondary-sm" id="btn-back-portal">Back to Portal</button>
+            </div>
+          </div>
+
+          <!-- Bottom Live Caption Pill (Panels 2 & 3) -->
+          <div class="caption-banner hidden" id="caption-banner">
+            <span id="caption-text">Now, click on the 'Exams' tab at the top.</span>
+            <button type="button" class="caption-close" id="caption-close" aria-label="Dismiss caption">&times;</button>
+          </div>
+        </main>
+
+        <!-- RIGHT FLOATING UUCMS ASSISTANT PANEL -->
+        <aside class="assistant-card" aria-label="UUCMS Assistant">
+          <div class="assistant-header">
+            <div class="assistant-title-row">
+              <span class="bot-avatar-sm" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+                  <rect x="4" y="7" width="24" height="19" rx="7" fill="#1e3a8a"/>
+                  <circle cx="16" cy="4" r="2.2" fill="#3b82f6"/>
+                  <rect x="15" y="5" width="2" height="3" fill="#3b82f6"/>
+                  <rect x="8" y="12" width="16" height="9" rx="4" fill="#dbeafe"/>
+                  <circle cx="12.5" cy="16.5" r="2" fill="#1e3a8a"/>
+                  <circle cx="19.5" cy="16.5" r="2" fill="#1e3a8a"/>
+                </svg>
+              </span>
+              <span class="assistant-title">UUCMS Assistant</span>
+            </div>
+            <div class="assistant-header-actions">
+              <button type="button" class="mini-hdr-btn" id="hdr-analyze-btn" title="Analyze currently visible screen">
+                Analyze
+              </button>
+              <button type="button" class="mini-hdr-btn" id="hdr-history-btn" title="Open Past Year History">
+                History
               </button>
             </div>
-            <p class="meet-hint">
-              Tip: Choose <strong>Chrome Tab &rarr; UUCMS</strong> in the share picker for crisp text, then click
-              <strong>Analyze Screen</strong> or enable <strong>Auto-Guide (4s)</strong>.
-            </p>
-            <p id="share-error-msg" class="meet-error hidden"></p>
           </div>
 
-          <div id="meet-live-badge" class="meet-live-badge hidden">
-            <span class="live-dot"></span>
-            <span id="meet-stream-label">Live Screen</span>
+          <div class="assistant-body" id="assistant-body">
+            <!-- Dynamically rendered state: welcome | listening | updates | chat | complete -->
           </div>
-        </div>
 
-        <div class="meet-controls">
-          <button type="button" id="btn-analyze-frame" class="meet-btn-primary" disabled>
-            Analyze Screen Now
-          </button>
-          <label class="meet-autoguide-toggle" title="Automatically capture and analyze the shared screen every 4 seconds">
-            <input type="checkbox" id="toggle-autoguide" disabled />
-            <span>Auto-Guide (4s)</span>
-          </label>
-          <input
-            type="text"
-            id="screen-user-note"
-            class="meet-note-input"
-            placeholder="Optional context (e.g. On UUCMS course registration or exam fee screen)"
-          />
-          <button type="button" id="btn-switch-share" class="meet-btn-secondary hidden">
-            Switch Screen
-          </button>
-          <button type="button" id="btn-stop-share" class="meet-btn-danger hidden">
-            Stop Sharing
-          </button>
+          <!-- Collapsible Keyboard Chat Input -->
+          <form id="assistant-chat-form" class="assistant-chat-form hidden">
+            <input
+              type="text"
+              id="assistant-chat-input"
+              placeholder="Ask UUCMS Assistant anything..."
+              aria-label="Ask UUCMS Assistant"
+            />
+            <button type="submit" class="btn-send-chat">Send</button>
+          </form>
+
+          <!-- Bottom Controls -->
+          <div class="assistant-footer" id="assistant-footer">
+            <!-- Default footer (Mic + Keyboard) -->
+            <div class="footer-default" id="footer-default">
+              <span class="footer-spacer"></span>
+              <button type="button" class="mic-fab" id="mic-btn" title="Start Voice / Guided Listening">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="2" width="6" height="11" rx="3" fill="currentColor" stroke="none"/>
+                  <path d="M5 10a7 7 0 0 0 14 0" stroke-linecap="round"/>
+                  <path d="M12 17v4M8 21h8" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <button type="button" class="kbd-btn" id="kbd-toggle-btn" title="Type a question">
+                ⌨️
+              </button>
+            </div>
+
+            <!-- Active Listening / Guided footer (Speaker + Keyboard + Stop) -->
+            <div class="footer-listening hidden" id="footer-listening">
+              <button type="button" class="icon-circle-btn" id="speaker-toggle-btn" title="Read guidance aloud">
+                🔊
+              </button>
+              <button type="button" class="kbd-btn" id="kbd-toggle-btn-2" title="Type a question">
+                ⌨️
+              </button>
+              <button type="button" class="stop-fab" id="stop-listen-btn" title="Stop guided session">
+                ■
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- COMPLETION CELEBRATION MODAL (Panel 4) -->
+      <div class="modal-overlay hidden" id="completion-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card">
+          <div class="modal-check-wrap" aria-hidden="true">
+            <span class="sparkle s1">✦</span>
+            <span class="sparkle s2">✦</span>
+            <div class="modal-check-circle">✓</div>
+          </div>
+          <h2 id="modal-title">You're all set!</h2>
+          <p>You can now easily navigate UUCMS with the help of your AI assistant.</p>
+          <button type="button" class="modal-got-it-btn" id="modal-got-it-btn">Got it!</button>
         </div>
       </div>
     </div>
-
-    <!-- RIGHT: Embedded Extension Side Panel UI -->
-    <aside class="assistant-pane" aria-label="Smart Application Assistant Side Panel">
-      <iframe id="assistant-frame" src="/ext-ui/sidepanel.html" title="Smart Application Assistant Side Panel"></iframe>
-    </aside>
   </div>
 
   <script src="/shared/redactor.js"></script>

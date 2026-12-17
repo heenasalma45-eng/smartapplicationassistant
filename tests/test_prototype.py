@@ -101,6 +101,18 @@ class ApiIntegrationTests(unittest.TestCase):
         for asset_path in ("/", "/shared/redactor.js", "/ext-ui/sidepanel.html"):
             with urllib.request.urlopen(f"{self.base_url}{asset_path}", timeout=5) as resp:
                 self.assertEqual(resp.status, 200)
+                if asset_path == "/":
+                    html = resp.read().decode("utf-8")
+                    self.assertIn("UUCMS Assistant", html)
+                    self.assertIn("You're all set!", html)
+
+        p_status, prof = self._req("GET", "/api/v1/profile")
+        self.assertEqual(p_status, 200)
+        self.assertEqual(prof["display_name"], "Heena")
+        u_status, updated = self._req("PATCH", "/api/v1/profile", {"display_name": "Heena S."})
+        self.assertEqual(u_status, 200)
+        self.assertEqual(updated["display_name"], "Heena S.")
+        self._req("PATCH", "/api/v1/profile", {"display_name": "Heena"})
 
     def test_permission_gate_blocks_unpermitted_analysis(self) -> None:
         status, body = self._req(

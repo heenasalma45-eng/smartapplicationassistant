@@ -116,6 +116,12 @@ class AssistantRequestHandler(BaseHTTPRequestHandler):
             self._send_json(403, {"error": "Forbidden"})
             return
 
+        if path == "/api/v1/profile":
+            with get_conn() as conn:
+                row = conn.execute("SELECT * FROM users WHERE id = ?", (DEFAULT_USER_ID,)).fetchone()
+            self._send_json(200, row_to_dict(row) if row else {"id": DEFAULT_USER_ID, "display_name": "Heena"})
+            return
+
         if path == "/api/v1/activities":
             domain_filter = (query.get("portal_domain", [""])[0]).strip().lower()
             category_filter = (query.get("category", [""])[0]).strip().lower()
@@ -342,6 +348,12 @@ class AssistantRequestHandler(BaseHTTPRequestHandler):
             self._send_json(200, {"step_id": step_id, "user_feedback": feedback})
             return
 
+        if path == "/api/v1/profile":
+            with get_conn() as conn:
+                row = conn.execute("SELECT * FROM users WHERE id = ?", (DEFAULT_USER_ID,)).fetchone()
+            self._send_json(200, row_to_dict(row) if row else {"id": DEFAULT_USER_ID, "display_name": "Heena"})
+            return
+
         if path == "/api/v1/activities":
             title = str(body.get("title", "")).strip()
             if not title:
@@ -471,15 +483,28 @@ class AssistantRequestHandler(BaseHTTPRequestHandler):
 
     def do_PATCH(self) -> None:
         path = urlparse(self.path).path
-        if not path.startswith("/api/v1/reminders/"):
-            self._send_json(404, {"error": f"Unknown route: {path}"})
-            return
-        reminder_id = path.removeprefix("/api/v1/reminders/").strip("/")
         try:
             body = self._read_json()
         except ValueError as exc:
             self._send_json(400, {"error": str(exc)})
             return
+
+        if path == "/api/v1/profile":
+            display_name = str(body.get("display_name", "")).strip()
+            email = str(body.get("email", "")).strip()
+            with get_conn() as conn:
+                if display_name:
+                    conn.execute("UPDATE users SET display_name = ? WHERE id = ?", (display_name[:60], DEFAULT_USER_ID))
+                if email:
+                    conn.execute("UPDATE users SET email = ? WHERE id = ?", (email[:120], DEFAULT_USER_ID))
+                row = conn.execute("SELECT * FROM users WHERE id = ?", (DEFAULT_USER_ID,)).fetchone()
+            self._send_json(200, row_to_dict(row) if row else {})
+            return
+
+        if not path.startswith("/api/v1/reminders/"):
+            self._send_json(404, {"error": f"Unknown route: {path}"})
+            return
+        reminder_id = path.removeprefix("/api/v1/reminders/").strip("/")
 
         new_status = str(body.get("status", "")).strip()
         if new_status not in {"scheduled", "notified", "completed", "dismissed"}:
