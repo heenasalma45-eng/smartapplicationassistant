@@ -63,4 +63,4 @@ Derived directly from the Project Abstract:
 - **2026-12-07:** Added Google Meet–style Live Screen Viewing Window (`getDisplayMedia`) for external tabs, linked GitHub repository `heenasalma45-eng/smartapplicationassistant`, and added dedicated **UUCMS (`uucms.karnataka.gov.in`)** workflow analysis, Q&A, Captcha redaction, and quick preset chips (`9/9` tests passing).
 - **2026-12-17:** Redesigned `/demo` UI to match the 4-panel UUCMS Assistant visual mockup (`Hello, Heena!`, dark navy sidebar, `Exams`, `Updates & Announcements`, voice/waveform & mini-preview `UUCMS Assistant`, completion modal, and `/api/v1/profile`).
 - **2026-12-20:** Separated codebase into pure Backend (`backend/` + `run_backend.py` on port `8000`) and standalone Frontend (`frontend/` + `run_frontend.py` on port `3000`), removed `demo/`, and verified `10/10` tests passing.
- N
+- **2026-12-20:** Created `APIS_AND_RESOURCES.md` documenting all internal REST APIs, frontend routes, external Vision/UUCMS endpoints, Browser Web APIs, Chrome MV3 APIs, database tables, and runtime/environment resources.

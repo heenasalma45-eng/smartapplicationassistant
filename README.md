@@ -8,7 +8,7 @@ An AI-powered live website navigation, application form guidance, and academic r
 - **Frontend (`frontend/` + `run_frontend.py`)**: Standalone web application server (`http://127.0.0.1:3000`) serving the UUCMS Assistant dashboard UI (`index.html`, `portal.css`, `portal.js`) and Google Meet–style Live Screen Viewing Window.
 - **Browser Extension (`extension/`)**: Zero-build Chrome/Edge Manifest V3 extension (Side Panel UI, Content Script DOM extractor + PII redactor + visual highlighter, Background Service Worker).
 - **Tests (`tests/`)**: Unit & API/frontend integration tests.
-- **Documentation**: `PRD.md`, `ARCHITECTURE.md`, `DESIGN.md`, `ROADMAP.md`, `RULES.md`, `STATE_MEMORY.md`.
+- **Documentation**: `PRD.md`, `ARCHITECTURE.md`, `DESIGN.md`, `ROADMAP.md`, `RULES.md`, `STATE_MEMORY.md`, `APIS_AND_RESOURCES.md`.
 
 ## Quick Start
 
