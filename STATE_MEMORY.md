@@ -15,10 +15,10 @@
 | **Design Spec (`DESIGN.md`)** | Complete (Draft v1.0) | Side Panel UI layout, data models, REST endpoints, structured AI schema. |
 | **Roadmap (`ROADMAP.md`)** | Complete (Draft v1.0) | Phases 0–4 defined with deliverables and exit criteria. |
 | **Project Rules (`RULES.md`)** | Complete (Draft v1.0) | Privacy, consent, PII redaction, AI grounding, and code quality rules. |
-| **Backend (`/backend`)** | Working Prototype | Pure Python 3 stdlib HTTP API + SQLite DB + PII/Captcha redaction + Reminder Engine + UUCMS Karnataka workflow analyzer (`uucms_guide.py`) + LLM Gateway (offline + optional Gemini/OpenAI VLM). |
+| **Backend (`backend/`, `run_backend.py`)** | Working Prototype | Pure Python 3 stdlib HTTP JSON API (`:8000`) + SQLite DB + PII/Captcha redaction + Reminder Engine + UUCMS Karnataka workflow analyzer (`uucms_guide.py`) + LLM Gateway (offline + optional Gemini/OpenAI VLM). |
+| **Frontend (`frontend/`, `run_frontend.py`)** | Working Prototype | Standalone static web server (`:3000`) serving the UUCMS Assistant dashboard UI (`index.html`, `portal.css`, `portal.js`) + Google Meet–style Live Screen Viewing Window (`getDisplayMedia`) + `You're all set!` modal. |
 | **Browser Extension (`/extension`)** | Working Prototype | Zero-build MV3 extension (including `https://uucms.karnataka.gov.in/*` permission) with Side Panel UI, UUCMS presets, Content Script DOM extractor/redactor/highlighter, and Background Service Worker. |
-| **Interactive Playground (`/demo`)** | Working Prototype | UUCMS Assistant dashboard UI matching the 4-panel design mockup (top UUCMS header, dark navy sidebar with Notifications badge, `Hello, Heena!` hero & quick-action cards, Exams table, Updates & Announcements, floating `UUCMS Assistant` panel with voice waveform, live mini-preview, Google Meet–style Live Screen Viewing Window, and `You're all set!` modal). |
-| **Tests (`/tests`)** | Passing (9/9) | `python3 -m unittest discover -s tests -v` verifies redaction (incl. Captcha), profile API, permission gate, guidance flow, UUCMS login/workflow guidance, live screen-share frame analysis, Q&A, activity tracking, and annual reminder rollover. |
+| **Tests (`/tests`)** | Passing (10/10) | `python3 -m unittest discover -s tests -v` verifies redaction (incl. Captcha), profile API, permission gate, guidance flow, UUCMS login/workflow guidance, live screen-share frame analysis, Q&A, activity tracking, annual reminder rollover, and standalone frontend server. |
 
 ---
 
@@ -62,3 +62,5 @@ Derived directly from the Project Abstract:
 - **2026-11-30:** Implemented working prototype (`backend/`, `extension/`, `demo/`, `tests/`, `README.md`) and verified 6/6 automated tests passing.
 - **2026-12-07:** Added Google Meet–style Live Screen Viewing Window (`getDisplayMedia`) for external tabs, linked GitHub repository `heenasalma45-eng/smartapplicationassistant`, and added dedicated **UUCMS (`uucms.karnataka.gov.in`)** workflow analysis, Q&A, Captcha redaction, and quick preset chips (`9/9` tests passing).
 - **2026-12-17:** Redesigned `/demo` UI to match the 4-panel UUCMS Assistant visual mockup (`Hello, Heena!`, dark navy sidebar, `Exams`, `Updates & Announcements`, voice/waveform & mini-preview `UUCMS Assistant`, completion modal, and `/api/v1/profile`).
+- **2026-12-20:** Separated codebase into pure Backend (`backend/` + `run_backend.py` on port `8000`) and standalone Frontend (`frontend/` + `run_frontend.py` on port `3000`), removed `demo/`, and verified `10/10` tests passing.
+ N

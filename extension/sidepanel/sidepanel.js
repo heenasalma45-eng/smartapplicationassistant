@@ -2,9 +2,12 @@
   "use strict";
 
   const API_BASE =
-    window.location.protocol === "http:" || window.location.protocol === "https:"
+    window.SAA_API_BASE ||
+    ((window.location.protocol === "http:" || window.location.protocol === "https:") && window.location.port === "8000"
       ? window.location.origin
-      : "http://127.0.0.1:8000";
+      : `http://${window.location.hostname || "127.0.0.1"}:8000`);
+
+  const FRONTEND_URL = `http://${window.location.hostname || "127.0.0.1"}:3000/`;
 
   const isExtensionEnv = typeof chrome !== "undefined" && Boolean(chrome.runtime && chrome.runtime.id);
 
@@ -144,8 +147,8 @@
       if (window.parent && window.parent !== window) {
         window.parent.postMessage({ type: "SAA_DEMO_START_SHARE" }, "*");
       } else {
-        // Standalone fallback: open demo playground in a new tab/window for Google Meet-style screen sharing
-        window.open(`${API_BASE}/`, "_blank");
+        // Standalone fallback: open frontend web UI in a new tab for Google Meet-style screen sharing
+        window.open(FRONTEND_URL, "_blank");
       }
     });
   }

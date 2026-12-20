@@ -1,12 +1,10 @@
-"""HTTP JSON API & Demo Static File Server for Smart Application Assistant."""
+"""HTTP JSON API Server for Smart Application Assistant (pure backend)."""
 
 from __future__ import annotations
 
 import json
-import mimetypes
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
@@ -14,11 +12,6 @@ from .db import DEFAULT_USER_ID, get_conn, init_db, new_id, row_to_dict, utc_now
 from .llm_gateway import LLMGateway
 from .redaction import sanitize_dom_elements, sanitize_url_path
 from .reminder_engine import complete_and_rollover_reminder, enrich_reminder, parse_due_datetime
-
-ROOT_DIR = Path(__file__).resolve().parent.parent
-DEMO_DIR = ROOT_DIR / "demo"
-SHARED_DIR = ROOT_DIR / "extension" / "content"
-EXT_UI_DIR = ROOT_DIR / "extension" / "sidepanel"
 
 LLM = LLMGateway()
 
@@ -56,19 +49,6 @@ class AssistantRequestHandler(BaseHTTPRequestHandler):
             raise ValueError("JSON body must be an object")
         return data
 
-    def _serve_file(self, file_path: Path) -> None:
-        if not file_path.exists() or not file_path.is_file():
-            self._send_json(404, {"error": "Not found"})
-            return
-        mime, _ = mimetypes.guess_type(str(file_path))
-        content = file_path.read_bytes()
-        self.send_response(200)
-        self._send_cors_headers()
-        self.send_header("Content-Type", f"{mime or 'application/octet-stream'}; charset=utf-8")
-        self.send_header("Content-Length", str(len(content)))
-        self.end_headers()
-        self.wfile.write(content)
-
     def do_OPTIONS(self) -> None:
         self.send_response(204)
         self._send_cors_headers()
@@ -79,6 +59,17 @@ class AssistantRequestHandler(BaseHTTPRequestHandler):
         path = parsed.path
         query = parse_qs(parsed.query)
 
+        if path == "/":
+            self._send_json(
+                200,
+                {
+                    "service": "Smart Application Assistant Backend API",
+                    "health": "/health",
+                    "frontend_url": "http://127.0.0.1:3000",
+                },
+            )
+            return
+
         if path == "/health":
             self._send_json(
                 200,
@@ -88,32 +79,6 @@ class AssistantRequestHandler(BaseHTTPRequestHandler):
                     "vision_configured": bool(LLM.gemini_key or LLM.openai_key),
                 },
             )
-            return
-
-        if path == "/" or path == "/demo":
-            self._serve_file(DEMO_DIR / "index.html")
-            return
-
-        if path.startswith("/demo/"):
-            rel = path.removeprefix("/demo/").lstrip("/")
-            candidate = (DEMO_DIR / rel).resolve()
-            if DEMO_DIR.resolve() in candidate.parents:
-                self._serve_file(candidate)
-                return
-            self._send_json(403, {"error": "Forbidden"})
-            return
-
-        if path == "/shared/redactor.js":
-            self._serve_file(SHARED_DIR / "redactor.js")
-            return
-
-        if path.startswith("/ext-ui/"):
-            rel = path.removeprefix("/ext-ui/").lstrip("/")
-            candidate = (EXT_UI_DIR / rel).resolve()
-            if EXT_UI_DIR.resolve() in candidate.parents:
-                self._serve_file(candidate)
-                return
-            self._send_json(403, {"error": "Forbidden"})
             return
 
         if path == "/api/v1/profile":
@@ -550,7 +515,7 @@ def _infer_category(text: str) -> str:
 def run_server(host: str = "127.0.0.1", port: int = 8000) -> None:
     init_db()
     server = ThreadingHTTPServer((host, port), AssistantRequestHandler)
-    print(f"Smart Application Assistant running at http://{host}:{port} (LLM provider: {LLM.provider_name})")
+    print(f"Smart Application Assistant Backend API running at http://{host}:{port} (LLM provider: {LLM.provider_name})")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

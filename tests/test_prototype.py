@@ -14,6 +14,7 @@ from pathlib import Path
 
 from backend import db, redaction
 from backend.server import AssistantRequestHandler
+from frontend.server import FrontendRequestHandler
 
 
 class RedactionTests(unittest.TestCase):
@@ -93,18 +94,14 @@ class ApiIntegrationTests(unittest.TestCase):
             with err:
                 return err.code, json.loads(err.read().decode("utf-8"))
 
-    def test_health_and_static_demo_assets(self) -> None:
+    def test_health_and_profile_endpoints(self) -> None:
+        status, root = self._req("GET", "/")
+        self.assertEqual(status, 200)
+        self.assertIn("Backend API", root["service"])
+
         status, body = self._req("GET", "/health")
         self.assertEqual(status, 200)
         self.assertEqual(body["status"], "ok")
-
-        for asset_path in ("/", "/shared/redactor.js", "/ext-ui/sidepanel.html"):
-            with urllib.request.urlopen(f"{self.base_url}{asset_path}", timeout=5) as resp:
-                self.assertEqual(resp.status, 200)
-                if asset_path == "/":
-                    html = resp.read().decode("utf-8")
-                    self.assertIn("UUCMS Assistant", html)
-                    self.assertIn("You're all set!", html)
 
         p_status, prof = self._req("GET", "/api/v1/profile")
         self.assertEqual(p_status, 200)
@@ -289,6 +286,33 @@ class ApiIntegrationTests(unittest.TestCase):
         status, deleted = self._req("DELETE", f"/api/v1/reminders/{rid}")
         self.assertEqual(status, 200)
         self.assertEqual(deleted["deleted"], rid)
+
+
+class FrontendServerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        os.environ["SAA_QUIET"] = "1"
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), FrontendRequestHandler)
+        cls.port = cls.server.server_address[1]
+        cls.base_url = f"http://127.0.0.1:{cls.port}"
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def test_frontend_serves_ui_and_assets(self) -> None:
+        for asset_path in ("/", "/portal.css", "/portal.js", "/shared/redactor.js", "/ext-ui/sidepanel.html"):
+            with urllib.request.urlopen(f"{self.base_url}{asset_path}", timeout=5) as resp:
+                self.assertEqual(resp.status, 200)
+                body = resp.read().decode("utf-8")
+                if asset_path == "/":
+                    self.assertIn("UUCMS Assistant", body)
+                    self.assertIn("You're all set!", body)
+                if asset_path == "/portal.js":
+                    self.assertIn("const API_BASE", body)
 
 
 if __name__ == "__main__":

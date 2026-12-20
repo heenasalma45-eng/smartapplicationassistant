@@ -1,6 +1,6 @@
 /**
  * Shared DOM Extractor, PII Redactor & Non-Destructive Element Highlighter.
- * Used by both the MV3 Content Script and the /demo interactive prototype.
+ * Used by both the MV3 Content Script and the frontend web application.
  */
 (function (globalScope) {
   "use strict";

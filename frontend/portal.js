@@ -1,6 +1,8 @@
 (function () {
   "use strict";
 
+  const API_BASE = window.SAA_API_BASE || `${window.location.protocol}//${window.location.hostname || "127.0.0.1"}:8000`;
+
   const viewport = document.getElementById("portal-viewport");
   const screenShareStage = document.getElementById("screen-share-stage");
   const recordingBar = document.getElementById("recording-bar");
@@ -628,7 +630,7 @@
       e.preventDefault();
       const nameVal = document.getElementById("prof-name").value.trim() || "Heena";
       const emailVal = document.getElementById("prof-email").value.trim() || state.userEmail;
-      const res = await fetch("/api/v1/profile", {
+      const res = await fetch(`${API_BASE}/api/v1/profile`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ display_name: nameVal, email: emailVal }),
@@ -698,7 +700,7 @@
     });
     viewport.querySelectorAll("[data-rem-done]").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        await fetch(`/api/v1/reminders/${btn.dataset.remDone}`, {
+        await fetch(`${API_BASE}/api/v1/reminders/${btn.dataset.remDone}`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ status: "completed" }),
@@ -709,7 +711,7 @@
     });
     viewport.querySelectorAll("[data-rem-del]").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        await fetch(`/api/v1/reminders/${btn.dataset.remDel}`, { method: "DELETE" });
+        await fetch(`${API_BASE}/api/v1/reminders/${btn.dataset.remDel}`, { method: "DELETE" });
         await loadReminders();
         renderNotifications();
       });
@@ -987,7 +989,7 @@
   }
 
   async function completeWorkflowAndCelebrate(title, notes) {
-    await fetch("/api/v1/activities", {
+    await fetch(`${API_BASE}/api/v1/activities`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -1095,7 +1097,7 @@
       };
     }
 
-    const res = await fetch("/api/v1/guidance/analyze", {
+    const res = await fetch(`${API_BASE}/api/v1/guidance/analyze`, {
       method: "POST",
       headers: getLlmHeaders(),
       body: JSON.stringify(payload),
@@ -1119,7 +1121,7 @@
     const frame = state.mode === "screen_share" ? captureSharedFrameBase64() : null;
     const domElements = state.mode === "portal" ? window.SAADomExtractor.extractSanitizedDom(viewport) : [];
 
-    const res = await fetch("/api/v1/guidance/chat", {
+    const res = await fetch(`${API_BASE}/api/v1/guidance/chat`, {
       method: "POST",
       headers: getLlmHeaders(),
       body: JSON.stringify({
@@ -1277,7 +1279,7 @@
   // --- Data Loaders ---
   async function loadProfile() {
     try {
-      const res = await fetch("/api/v1/profile");
+      const res = await fetch(`${API_BASE}/api/v1/profile`);
       if (res.ok) {
         const u = await res.json();
         if (u.display_name) {
@@ -1291,7 +1293,7 @@
 
   async function loadReminders() {
     try {
-      const res = await fetch("/api/v1/reminders");
+      const res = await fetch(`${API_BASE}/api/v1/reminders`);
       const data = await res.json();
       state.reminders = data.reminders || [];
       const active = state.reminders.filter((r) => r.status !== "completed" && r.status !== "dismissed").length;
@@ -1301,7 +1303,7 @@
   }
 
   async function createReminder(title, dueAt, recurrence) {
-    await fetch("/api/v1/reminders", {
+    await fetch(`${API_BASE}/api/v1/reminders`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ title, due_at: dueAt, recurrence }),
@@ -1311,7 +1313,7 @@
 
   async function loadActivities() {
     try {
-      const res = await fetch("/api/v1/activities");
+      const res = await fetch(`${API_BASE}/api/v1/activities`);
       const data = await res.json();
       state.activities = data.activities || [];
     } catch (_e) {}
