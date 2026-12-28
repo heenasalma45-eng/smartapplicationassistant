@@ -253,7 +253,7 @@ def _seed_demo_records(conn: sqlite3.Connection, now_iso: str) -> None:
             (today + timedelta(days=2)).isoformat() + "T17:00:00+00:00",
             json.dumps([7, 2, 1]),
             "semester",
-            "scheduled",
+            "completed",
         ),
     ]
     for rid, aid, title, cat, due_at, leads, rec, status in reminders:

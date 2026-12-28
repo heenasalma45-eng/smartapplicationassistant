@@ -12,12 +12,12 @@
   const recAnalyzeNow = document.getElementById("rec-analyze-now");
   const recAutoguideChk = document.getElementById("rec-autoguide-chk");
 
+  const recordingBackdrop = document.getElementById("recording-backdrop");
   const topShareBtn = document.getElementById("top-share-btn");
   const topShareLabel = document.getElementById("top-share-label");
   const topAvatarBtn = document.getElementById("top-avatar-btn");
   const logoHomeBtn = document.getElementById("logo-home-btn");
   const sidebarNotifBadge = document.getElementById("sidebar-notif-badge");
-  const sidebarLoginLabel = document.getElementById("sidebar-login-label");
 
   const screenVideo = document.getElementById("screen-video");
   const screenCanvas = document.getElementById("screen-capture-canvas");
@@ -43,7 +43,6 @@
   const speakerToggleBtn = document.getElementById("speaker-toggle-btn");
   const stopListenBtn = document.getElementById("stop-listen-btn");
   const hdrAnalyzeBtn = document.getElementById("hdr-analyze-btn");
-  const hdrHistoryBtn = document.getElementById("hdr-history-btn");
 
   const completionModal = document.getElementById("completion-modal");
   const modalGotItBtn = document.getElementById("modal-got-it-btn");
@@ -201,6 +200,7 @@
     state.view = view;
     state.errorMsg = "";
     setMode("portal");
+    if (recordingBackdrop) recordingBackdrop.classList.add("hidden");
     if (window.SAADomExtractor) window.SAADomExtractor.clearHighlight();
     syncActiveNav();
     renderPortalView();
@@ -258,43 +258,83 @@
     const firstName = (state.userName || "Heena").split(" ")[0];
     viewport.innerHTML = `
       <section class="hero-card">
+        <svg class="hero-clouds" viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,45 Q110,12 240,36 T490,32 T720,38 L800,30 L800,60 L0,60 Z" fill="rgba(255,255,255,0.52)"/>
+          <path d="M0,52 Q160,26 320,44 T640,40 L800,48 L800,60 L0,60 Z" fill="rgba(255,255,255,0.75)"/>
+        </svg>
         <div class="hero-text">
           <h1>Hello, ${escapeHtml(firstName)}!</h1>
-          <p>Your UUCMS journey, made easier 👋</p>
+          <p>Your UUCMS journey, made easier ✨</p>
         </div>
-        <div>${heroBooksSvg()}</div>
+        <div class="hero-art">${heroBooksSvg()}</div>
       </section>
 
       <section class="quick-grid">
         <button type="button" class="quick-card tint-blue" id="qc-exams">
-          <span class="quick-card-ico">📅</span>
-          <span class="quick-card-label">View Exams ›</span>
+          <span class="quick-card-ico" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+              <rect x="4" y="5" width="20" height="19" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+              <path d="M4 10.5h20" stroke="#2563eb" stroke-width="1.8"/>
+              <path d="M9.5 3.5v3M18.5 3.5v3" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/>
+              <rect x="8.5" y="14" width="4" height="3.5" rx="0.8" fill="#2563eb"/>
+              <rect x="15" y="14" width="4.5" height="1.8" rx="0.6" fill="#60a5fa"/>
+              <rect x="15" y="17.5" width="4.5" height="1.8" rx="0.6" fill="#60a5fa"/>
+            </svg>
+          </span>
+          <span class="quick-card-label">View Exams</span>
+          <span class="quick-card-chevron">›</span>
         </button>
         <button type="button" class="quick-card tint-gold" id="qc-results">
-          <span class="quick-card-ico">🏆</span>
-          <span class="quick-card-label">Check Results ›</span>
+          <span class="quick-card-ico" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+              <path d="M9 5h10v6a5 5 0 0 1-10 0V5z" fill="#fbbf24" stroke="#d97706" stroke-width="1.6"/>
+              <path d="M9 7H6a2 2 0 0 0 0 4h3M19 7h3a2 2 0 0 1 0 4h-3" stroke="#d97706" stroke-width="1.6"/>
+              <path d="M14 16v4M10 22h8" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="quick-card-label">Check Results</span>
+          <span class="quick-card-chevron">›</span>
         </button>
         <button type="button" class="quick-card tint-indigo" id="qc-services">
-          <span class="quick-card-ico">👥</span>
-          <span class="quick-card-label">Student Services ›</span>
+          <span class="quick-card-ico" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+              <circle cx="14" cy="10" r="3.6" fill="#2563eb"/>
+              <circle cx="7.5" cy="12" r="2.6" fill="#60a5fa"/>
+              <circle cx="20.5" cy="12" r="2.6" fill="#60a5fa"/>
+              <path d="M8 21c0-3 2.7-5 6-5s6 2 6 5" fill="#2563eb"/>
+              <path d="M3.5 21c0-2.1 1.7-3.6 4-3.6M24.5 21c0-2.1-1.7-3.6-4-3.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="quick-card-label">Student<br/>Services</span>
+          <span class="quick-card-chevron">›</span>
         </button>
         <button type="button" class="quick-card tint-slate" id="qc-profile">
-          <span class="quick-card-ico">👤</span>
-          <span class="quick-card-label">Profile ›</span>
+          <span class="quick-card-ico" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+              <rect x="4" y="4" width="20" height="20" rx="5" fill="#e0ecff" stroke="#3b82f6" stroke-width="1.6"/>
+              <circle cx="14" cy="11.5" r="3.2" fill="#2563eb"/>
+              <path d="M8.5 20.5c.8-2.6 2.8-4 5.5-4s4.7 1.4 5.5 4" fill="#2563eb"/>
+            </svg>
+          </span>
+          <span class="quick-card-label">Profile</span>
+          <span class="quick-card-chevron">›</span>
         </button>
       </section>
 
       <section class="section-card">
         <div class="section-head">
-          <h2><span>📢</span> Latest Updates</h2>
+          <h2>
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="#2563eb" aria-hidden="true"><path d="M16.5 4.2L6.5 8H4a2 2 0 0 0-2 2v1a2 2 0 0 0 2 2h.6l1.1 3.6A1 1 0 0 0 6.7 17H8a1 1 0 0 0 .9-1.4L7.7 13l8.8 3.3a1 1 0 0 0 1.4-.9V5.1a1 1 0 0 0-1.4-.9z"/></svg>
+            Latest Updates
+          </h2>
           <button type="button" class="link-btn" id="home-view-all">View all →</button>
         </div>
         <div class="update-row" data-jump="announcements">
-          <span>• UUCMS maintenance scheduled on 5th Dec, 2026 (2 AM – 4 AM).</span>
+          <span class="update-dot-line"><span class="blue-dot"></span>UUCMS maintenance scheduled on 5th Dec, 2026 (2 AM – 4 AM).</span>
           <span class="time-muted">2h ago</span>
         </div>
         <div class="update-row" data-jump="services">
-          <span>• New feature: Online Fee Payment now available.</span>
+          <span class="update-dot-line"><span class="blue-dot"></span>New feature: Online Fee Payment now available.</span>
           <span class="time-muted">1d ago</span>
         </div>
       </section>
@@ -415,10 +455,12 @@
           <div class="feed-card" data-view-target="${item.targetView}">
             <span class="feed-badge ${item.badgeType}">${escapeHtml(item.badgeText)}</span>
             <div class="feed-main">
-              <h4>${escapeHtml(item.title)}</h4>
+              <div class="feed-main-top">
+                <h4>${escapeHtml(item.title)}</h4>
+                <span class="time-muted">${escapeHtml(item.time)}</span>
+              </div>
               <p>${escapeHtml(item.desc)}</p>
             </div>
-            <span class="time-muted">${escapeHtml(item.time)}</span>
           </div>`
           )
           .join("")}
@@ -776,7 +818,11 @@
             <label for="set-vkey">Session-Only API Key (kept in browser sessionStorage only)</label>
             <input id="set-vkey" type="password" value="${escapeHtml(savedKey)}" placeholder="Optional API key for pixel OCR on external tabs" />
           </div>
-          <button type="button" class="btn-primary-sm" id="set-save-btn" style="align-self:flex-start;">Save Settings</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn-primary-sm" id="set-save-btn">Save Settings</button>
+            <button type="button" class="btn-secondary-sm" id="set-open-history">View Past Year History</button>
+            <button type="button" class="btn-secondary-sm" id="set-open-login">UUCMS Student Login</button>
+          </div>
         </div>
       </section>
     `;
@@ -786,6 +832,8 @@
       sessionStorage.setItem("saa_vision_key", document.getElementById("set-vkey").value.trim());
       showCaption("Settings updated (session-only privacy preserved).");
     });
+    document.getElementById("set-open-history").addEventListener("click", () => navigate("history"));
+    document.getElementById("set-open-login").addEventListener("click", () => navigate("login"));
   }
 
   function renderLogin() {
@@ -827,7 +875,6 @@
     document.getElementById("uucms-login-form").addEventListener("submit", (e) => {
       e.preventDefault();
       state.loggedInUser = document.getElementById("login-uid").value.trim() || state.loggedInUser;
-      sidebarLoginLabel.textContent = "Switch Login";
       navigate("home");
     });
   }
@@ -862,18 +909,38 @@
         ? `<img src="${state.lastPreviewDataUrl}" class="mini-preview-img" alt="Shared UUCMS screen preview" />`
         : `
           <div class="mini-preview-mock">
-            <div style="font-weight:700;margin-bottom:5px;">UUCMS • ${escapeHtml(state.view.toUpperCase())}</div>
-            <div><span class="mini-highlight-target">${escapeHtml(state.currentTargetLabel)}</span></div>
-            <div style="margin-top:6px;opacity:0.75;">Live screen guidance active</div>
-            <span class="mini-pointer" aria-hidden="true">🖱️</span>
+            <div style="font-weight:700;font-size:9.5px;margin-bottom:5px;opacity:0.85;">UUCMS Assistant</div>
+            <div class="mini-mock-tabs">
+              <span style="opacity:0.7;">Upcoming</span>
+              <span class="mini-highlight-target">${escapeHtml(state.currentTargetLabel)}</span>
+              <span style="opacity:0.7;">Past Exams</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;opacity:0.7;font-size:9px;margin-top:6px;">
+              <span>Semester End Exam</span><span>10 Dec, 2026</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;opacity:0.7;font-size:9px;margin-top:4px;">
+              <span>Supplementary Exam</span><span>18 Dec, 2026</span>
+            </div>
+            <svg class="mini-cursor-svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M4 2l14 10-6 1.6 3.5 6.4-2.4 1.3-3.5-6.4L5.5 19 4 2z" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/>
+            </svg>
           </div>
         `;
       assistantBody.innerHTML = `
         <div class="listening-box">
-          <div class="listening-head"><span>🤖</span><span>Listening...</span></div>
+          <div class="listening-head">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="6" fill="#172e5c"/>
+              <rect x="6" y="9" width="12" height="6" rx="3" fill="#dbeafe"/>
+              <circle cx="9.5" cy="12" r="1.5" fill="#172e5c"/>
+              <circle cx="14.5" cy="12" r="1.5" fill="#172e5c"/>
+            </svg>
+            <span>Listening...</span>
+          </div>
           <div class="waveform" aria-hidden="true">
             <span></span><span></span><span></span><span></span><span></span>
             <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span>
           </div>
         </div>
         <div class="speech-bubble">${escapeHtml(state.currentInstruction)}</div>
@@ -891,14 +958,16 @@
         <div class="speech-bubble">
           Here are the latest updates and announcements from UUCMS.
         </div>
-        <div class="section-card" style="padding:12px;">
-          <div class="section-head" style="margin-bottom:6px;">
-            <strong style="font-size:13.5px;">📢 Updates</strong>
+        <div class="mini-embed-updates">
+          <div class="section-head" style="margin-bottom:2px;">
+            <strong style="font-size:13.5px;color:#16294d;">📢 Updates</strong>
             <span class="time-muted">›</span>
           </div>
-          <div style="font-size:12.5px;color:#111c33;">• UUCMS Portal Updates – December 2026</div>
-          <div class="time-muted" style="text-align:right;margin-top:4px;">2h ago</div>
-          <button type="button" class="link-btn" id="asst-view-more" style="margin-top:6px;">View more →</button>
+          <div style="font-size:12.5px;color:#16294d;">• UUCMS Portal Updates – December 2026</div>
+          <div class="time-muted" style="text-align:right;">2h ago</div>
+          <div style="border-top:1px solid #d5e3fc;padding-top:7px;text-align:right;">
+            <button type="button" class="link-btn" id="asst-view-more">View more →</button>
+          </div>
         </div>
         <button type="button" class="assistant-primary-cta" id="asst-anything-else">
           Anything else I can help with?
@@ -971,6 +1040,9 @@
     state.assistantMode = "listening";
     state.currentInstruction = text;
     state.currentTargetLabel = targetLabel || "Next Step";
+    if (recordingBackdrop && state.mode === "portal") {
+      recordingBackdrop.classList.remove("hidden");
+    }
     startRecordingTimer("Recording started");
     showCaption(text);
     renderAssistantPanel();
@@ -981,6 +1053,7 @@
   }
 
   function showCompletionState() {
+    if (recordingBackdrop) recordingBackdrop.classList.add("hidden");
     stopRecordingTimer();
     hideCaption();
     state.assistantMode = "complete";
@@ -1047,6 +1120,7 @@
   captionClose.addEventListener("click", hideCaption);
   recStopMini.addEventListener("click", () => {
     stopScreenShare();
+    if (recordingBackdrop) recordingBackdrop.classList.add("hidden");
     state.assistantMode = "welcome";
     stopRecordingTimer();
     hideCaption();
@@ -1143,7 +1217,6 @@
 
   hdrAnalyzeBtn.addEventListener("click", analyzeCurrentScreen);
   recAnalyzeNow.addEventListener("click", analyzeCurrentScreen);
-  hdrHistoryBtn.addEventListener("click", () => navigate("history"));
 
   // Keyboard toggle & chat form
   function toggleKeyboardChat() {
@@ -1186,6 +1259,7 @@
     if (state.recognition) {
       try { state.recognition.stop(); } catch (_e) {}
     }
+    if (recordingBackdrop) recordingBackdrop.classList.add("hidden");
     state.assistantMode = "welcome";
     stopRecordingTimer();
     hideCaption();

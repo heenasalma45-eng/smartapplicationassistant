@@ -10,15 +10,16 @@
   <div class="app-backdrop">
     <div class="app-window" id="app-window">
       <!-- TOP HEADER -->
-      <header class="top-bar">
+      <header class="top-bar" id="top-bar">
         <div class="top-bar-left">
           <button type="button" class="uucms-logo-btn" id="logo-home-btn" title="Go to UUCMS Home">
             <span class="uucms-crest" aria-hidden="true">
-              <svg viewBox="0 0 36 36" width="30" height="30" fill="none">
-                <circle cx="18" cy="18" r="16" fill="#fef3c7" stroke="#1e3a8a" stroke-width="2"/>
-                <path d="M18 7L27 11.5V19C27 24.5 23 28.5 18 30C13 28.5 9 24.5 9 19V11.5L18 7Z" fill="#1e3a8a"/>
-                <path d="M18 11L23 13.5V18.5C23 21.8 20.8 24.5 18 25.6C15.2 24.5 13 21.8 13 18.5V13.5L18 11Z" fill="#f59e0b"/>
-                <circle cx="18" cy="17.5" r="2.2" fill="#ffffff"/>
+              <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+                <circle cx="18" cy="18" r="16" fill="#fef3c7" stroke="#1e3a8a" stroke-width="1.8"/>
+                <circle cx="18" cy="18" r="13.2" fill="#fffbeb" stroke="#d97706" stroke-width="0.9"/>
+                <path d="M18 7.5L26.5 11.5V18.5C26.5 23.6 22.8 27.4 18 28.8C13.2 27.4 9.5 23.6 9.5 18.5V11.5L18 7.5Z" fill="#172e5c"/>
+                <path d="M18 11L22.8 13.4V18.1C22.8 21.3 20.7 23.8 18 24.9C15.3 23.8 13.2 21.3 13.2 18.1V13.4L18 11Z" fill="#f59e0b"/>
+                <circle cx="18" cy="17.2" r="2.1" fill="#ffffff"/>
               </svg>
             </span>
             <span class="uucms-wordmark">UUCMS</span>
@@ -26,16 +27,19 @@
 
           <nav class="top-nav" aria-label="Primary UUCMS Navigation">
             <button type="button" class="top-nav-btn active" data-view="home">
-              <span class="nav-ico" aria-hidden="true">🏠</span> Home
+              <span class="nav-ico" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M10 2.5L2.5 8.8V17a1 1 0 0 0 1 1H8v-5h4v5h4.5a1 1 0 0 0 1-1V8.8L10 2.5z"/></svg>
+              </span>
+              <span>Home</span>
             </button>
             <button type="button" class="top-nav-btn" data-view="exams">
-              <span class="nav-ico" aria-hidden="true">📄</span> Exams
+              <span>Exams</span>
             </button>
             <button type="button" class="top-nav-btn" data-view="academics">
-              <span class="nav-ico" aria-hidden="true">🎓</span> Academics
+              <span>Academics</span>
             </button>
             <button type="button" class="top-nav-btn" data-view="services">
-              <span class="nav-ico" aria-hidden="true">👥</span> Student Services
+              <span>Student Services</span>
             </button>
           </nav>
         </div>
@@ -43,150 +47,164 @@
         <div class="top-bar-right">
           <button type="button" class="share-pill-btn" id="top-share-btn" title="Share live external UUCMS screen like Google Meet">
             <span class="share-dot"></span>
-            <span id="top-share-label">Live Screen View</span>
+            <span id="top-share-label">Live Screen</span>
           </button>
           <button type="button" class="avatar-btn" id="top-avatar-btn" title="Open Student Profile">H</button>
         </div>
       </header>
 
       <!-- MAIN WORKSPACE BODY -->
-      <div class="workspace-shell">
-        <!-- LEFT DARK NAVY SIDEBAR -->
-        <aside class="sidebar" aria-label="Sidebar Navigation">
-          <div class="sidebar-group">
-            <button type="button" class="side-btn active" data-view="home">
-              <span class="side-ico">🏠</span>
-              <span>Dashboard</span>
-            </button>
-            <button type="button" class="side-btn" data-view="notifications">
-              <span class="side-ico">🔔</span>
-              <span>Notifications</span>
-              <span class="notif-badge" id="sidebar-notif-badge">3</span>
-            </button>
-            <button type="button" class="side-btn" data-view="announcements">
-              <span class="side-ico">📢</span>
-              <span>Announcements</span>
-            </button>
-            <button type="button" class="side-btn" data-view="updates">
-              <span class="side-ico">🖥️</span>
-              <span>Updates</span>
-            </button>
-            <button type="button" class="side-btn" data-view="settings">
-              <span class="side-ico">⚙️</span>
-              <span>Settings</span>
-            </button>
-          </div>
-
-          <div class="sidebar-footer">
-            <button type="button" class="side-btn side-btn-subtle" data-view="history">
-              <span class="side-ico">🕒</span>
-              <span>Past History</span>
-            </button>
-            <button type="button" class="side-btn side-btn-subtle" data-view="login">
-              <span class="side-ico">🔐</span>
-              <span id="sidebar-login-label">Student Login</span>
-            </button>
-          </div>
-        </aside>
-
-        <!-- CENTER PORTAL / LIVE VIEWING STAGE -->
-        <main class="center-stage" id="center-stage">
-          <!-- Recording / Live Viewing Floating Top Bar (Panel 2) -->
-          <div class="recording-bar hidden" id="recording-bar">
-            <div class="rec-timer-pill">
-              <span class="rec-dot"></span>
-              <span id="rec-timer-text">00:00</span>
-              <button type="button" class="rec-stop-mini" id="rec-stop-mini" title="Stop Guided / Live Session">■</button>
+      <div class="workspace-shell" id="workspace-shell">
+        <!-- LEFT PORTAL + SIDEBAR AREA (dimmed/blurred in Panel 2 & Panel 4 without blurring Assistant) -->
+        <div class="portal-region" id="portal-region">
+          <!-- LEFT DARK NAVY SIDEBAR (5 clean items matching mockup) -->
+          <aside class="sidebar" aria-label="Sidebar Navigation">
+            <div class="sidebar-group">
+              <button type="button" class="side-btn active" data-view="home">
+                <span class="side-ico" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor"><path d="M10 2.5L2.5 8.8V17a1 1 0 0 0 1 1H8v-5h4v5h4.5a1 1 0 0 0 1-1V8.8L10 2.5z"/></svg>
+                </span>
+                <span>Dashboard</span>
+              </button>
+              <button type="button" class="side-btn" data-view="notifications">
+                <span class="side-ico" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor"><path d="M10 2a5 5 0 0 0-5 5v3.6L3.6 13A1 1 0 0 0 4.5 14.5h11a1 1 0 0 0 .9-1.5L15 10.6V7a5 5 0 0 0-5-5zm-2 13.5a2 2 0 1 0 4 0H8z"/></svg>
+                </span>
+                <span>Notifications</span>
+                <span class="notif-badge" id="sidebar-notif-badge">2</span>
+              </button>
+              <button type="button" class="side-btn" data-view="announcements">
+                <span class="side-ico" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor"><path d="M16.5 4.2L6.5 8H4a2 2 0 0 0-2 2v1a2 2 0 0 0 2 2h.6l1.1 3.6A1 1 0 0 0 6.7 17H8a1 1 0 0 0 .9-1.4L7.7 13l8.8 3.3a1 1 0 0 0 1.4-.9V5.1a1 1 0 0 0-1.4-.9z"/></svg>
+                </span>
+                <span>Announcements</span>
+              </button>
+              <button type="button" class="side-btn" data-view="updates">
+                <span class="side-ico" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor"><path d="M3 4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-3.5l1 2H14a1 1 0 1 1 0 2H6a1 1 0 1 1 0-2h1.5l1-2H5a2 2 0 0 1-2-2V4z"/></svg>
+                </span>
+                <span>Updates</span>
+              </button>
+              <button type="button" class="side-btn" data-view="settings">
+                <span class="side-ico" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor"><path d="M11.4 2h-2.8l-.4 2.1a5.7 5.7 0 0 0-1.5.9l-2-.8-1.4 2.4 1.6 1.4a5.7 5.7 0 0 0 0 1.8l-1.6 1.4 1.4 2.4 2-.8c.5.4 1 .7 1.5.9l.4 2.1h2.8l.4-2.1a5.7 5.7 0 0 0 1.5-.9l2 .8 1.4-2.4-1.6-1.4a5.7 5.7 0 0 0 0-1.8l1.6-1.4-1.4-2.4-2 .8a5.7 5.7 0 0 0-1.5-.9L11.4 2zM10 12.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                </span>
+                <span>Settings</span>
+              </button>
             </div>
-            <div class="rec-status-pill" id="rec-status-pill">
-              <span class="rec-dot"></span>
-              <span id="rec-status-text">Recording started</span>
-            </div>
-            <div class="rec-actions-mini">
-              <button type="button" class="rec-action-btn" id="rec-analyze-now">Analyze Now</button>
-              <label class="rec-auto-wrap">
-                <input type="checkbox" id="rec-autoguide-chk" />
-                <span>Auto (4s)</span>
-              </label>
-            </div>
-          </div>
+          </aside>
 
-          <!-- Dynamic Portal Views -->
-          <div id="portal-viewport" class="portal-viewport"></div>
+          <!-- CENTER PORTAL / LIVE VIEWING STAGE -->
+          <main class="center-stage" id="center-stage">
+            <!-- Dynamic Portal Views -->
+            <div id="portal-viewport" class="portal-viewport"></div>
 
-          <!-- Google Meet-style Live Screen Viewing Window -->
-          <div id="screen-share-stage" class="screen-share-stage hidden">
-            <div class="meet-video-frame">
-              <video id="screen-video" autoplay playsinline muted class="hidden"></video>
-              <canvas id="screen-capture-canvas" class="hidden"></canvas>
+            <!-- Google Meet-style Live Screen Viewing Window -->
+            <div id="screen-share-stage" class="screen-share-stage hidden">
+              <div class="meet-video-frame">
+                <video id="screen-video" autoplay playsinline muted class="hidden"></video>
+                <canvas id="screen-capture-canvas" class="hidden"></canvas>
 
-              <div id="meet-empty-state" class="meet-empty-state">
-                <div class="meet-hero-icon" aria-hidden="true">🖥️</div>
-                <h2>Live UUCMS Screen Viewing Window</h2>
-                <p>
-                  Open <strong>https://uucms.karnataka.gov.in/Login/Index_Eng</strong> in another tab, then share it
-                  here just like Google Meet. The UUCMS Assistant will inspect every screen and guide your next click.
-                </p>
-                <div class="meet-cta-row">
-                  <a
-                    href="https://uucms.karnataka.gov.in/Login/Index_Eng"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-outline-light"
-                  >
-                    1. Open UUCMS Portal ↗
-                  </a>
-                  <button type="button" class="btn-primary-pill" id="btn-start-share">
-                    2. Share Screen (Select UUCMS Tab)
-                  </button>
+                <div id="meet-empty-state" class="meet-empty-state">
+                  <div class="meet-hero-icon" aria-hidden="true">🖥️</div>
+                  <h2>Live UUCMS Screen Viewing Window</h2>
+                  <p>
+                    Open <strong>https://uucms.karnataka.gov.in/Login/Index_Eng</strong> in another tab, then share it
+                    here just like Google Meet. The UUCMS Assistant will inspect every screen and guide your next click.
+                  </p>
+                  <div class="meet-cta-row">
+                    <a
+                      href="https://uucms.karnataka.gov.in/Login/Index_Eng"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-outline-light"
+                    >
+                      1. Open UUCMS Portal ↗
+                    </a>
+                    <button type="button" class="btn-primary-pill" id="btn-start-share">
+                      2. Share Screen (Select UUCMS Tab)
+                    </button>
+                  </div>
+                  <p id="share-error-msg" class="meet-error hidden"></p>
                 </div>
-                <p id="share-error-msg" class="meet-error hidden"></p>
+              </div>
+
+              <div class="meet-bottom-bar">
+                <input
+                  type="text"
+                  id="screen-user-note"
+                  class="meet-note-input"
+                  placeholder="Optional note (e.g. On UUCMS exam fee payment page)"
+                />
+                <button type="button" class="btn-secondary-sm" id="btn-switch-share">Switch Tab</button>
+                <button type="button" class="btn-secondary-sm" id="btn-back-portal">Back to Portal</button>
               </div>
             </div>
 
-            <div class="meet-bottom-bar">
-              <input
-                type="text"
-                id="screen-user-note"
-                class="meet-note-input"
-                placeholder="Optional note (e.g. On UUCMS exam fee payment page)"
-              />
-              <button type="button" class="btn-secondary-sm" id="btn-switch-share">Switch Tab</button>
-              <button type="button" class="btn-secondary-sm" id="btn-back-portal">Back to Portal</button>
+            <!-- Bottom Live Caption Pill (Panels 2 & 3) -->
+            <div class="caption-banner hidden" id="caption-banner">
+              <span id="caption-text">Now, click on the 'Exams' tab at the top.</span>
+              <button type="button" class="caption-close" id="caption-close" aria-label="Dismiss caption">&times;</button>
+            </div>
+          </main>
+
+          <!-- Panel 2 Dim Overlay + Floating Recording Bar -->
+          <div class="recording-backdrop hidden" id="recording-backdrop"></div>
+
+          <!-- Panel 4 Completion Celebration Modal Overlay (blurs portal-region only, leaving Assistant crisp!) -->
+          <div class="modal-overlay hidden" id="completion-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-card">
+              <div class="modal-check-wrap" aria-hidden="true">
+                <span class="sparkle s1">✦</span>
+                <span class="sparkle s2">✦</span>
+                <div class="modal-check-circle">✓</div>
+              </div>
+              <h2 id="modal-title">You're all set!</h2>
+              <p>You can now easily navigate UUCMS with the help of your AI assistant.</p>
+              <button type="button" class="modal-got-it-btn" id="modal-got-it-btn">Got it!</button>
             </div>
           </div>
+        </div>
 
-          <!-- Bottom Live Caption Pill (Panels 2 & 3) -->
-          <div class="caption-banner hidden" id="caption-banner">
-            <span id="caption-text">Now, click on the 'Exams' tab at the top.</span>
-            <button type="button" class="caption-close" id="caption-close" aria-label="Dismiss caption">&times;</button>
+        <!-- Panel 2 Top Floating Recording Bar (above dimmed background) -->
+        <div class="recording-bar hidden" id="recording-bar">
+          <div class="rec-timer-pill">
+            <span class="rec-dot"></span>
+            <span id="rec-timer-text">00:00</span>
+            <button type="button" class="rec-stop-mini" id="rec-stop-mini" title="Stop Guided / Live Session">■</button>
           </div>
-        </main>
+          <div class="rec-status-pill" id="rec-status-pill">
+            <span class="rec-dot"></span>
+            <span id="rec-status-text">Recording started</span>
+          </div>
+          <div class="rec-actions-mini">
+            <button type="button" class="rec-action-btn" id="rec-analyze-now">Analyze Now</button>
+            <label class="rec-auto-wrap">
+              <input type="checkbox" id="rec-autoguide-chk" />
+              <span>Auto (4s)</span>
+            </label>
+          </div>
+        </div>
 
-        <!-- RIGHT FLOATING UUCMS ASSISTANT PANEL -->
+        <!-- RIGHT FLOATING UUCMS ASSISTANT CARD -->
         <aside class="assistant-card" aria-label="UUCMS Assistant">
           <div class="assistant-header">
             <div class="assistant-title-row">
               <span class="bot-avatar-sm" aria-hidden="true">
-                <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
-                  <rect x="4" y="7" width="24" height="19" rx="7" fill="#1e3a8a"/>
+                <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+                  <rect x="4" y="7" width="24" height="19" rx="8" fill="#172e5c"/>
                   <circle cx="16" cy="4" r="2.2" fill="#3b82f6"/>
                   <rect x="15" y="5" width="2" height="3" fill="#3b82f6"/>
-                  <rect x="8" y="12" width="16" height="9" rx="4" fill="#dbeafe"/>
-                  <circle cx="12.5" cy="16.5" r="2" fill="#1e3a8a"/>
-                  <circle cx="19.5" cy="16.5" r="2" fill="#1e3a8a"/>
+                  <rect x="8" y="12" width="16" height="9" rx="4.5" fill="#e0ecff"/>
+                  <circle cx="12.5" cy="16.5" r="2.1" fill="#172e5c"/>
+                  <circle cx="19.5" cy="16.5" r="2.1" fill="#172e5c"/>
                 </svg>
               </span>
               <span class="assistant-title">UUCMS Assistant</span>
             </div>
-            <div class="assistant-header-actions">
-              <button type="button" class="mini-hdr-btn" id="hdr-analyze-btn" title="Analyze currently visible screen">
-                Analyze
-              </button>
-              <button type="button" class="mini-hdr-btn" id="hdr-history-btn" title="Open Past Year History">
-                History
-              </button>
-            </div>
+            <button type="button" class="hdr-scan-icon" id="hdr-analyze-btn" title="Analyze visible screen now">
+              ✨
+            </button>
           </div>
 
           <div class="assistant-body" id="assistant-body">
@@ -217,38 +235,33 @@
                 </svg>
               </button>
               <button type="button" class="kbd-btn" id="kbd-toggle-btn" title="Type a question">
-                ⌨️
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#475569" stroke-width="1.8">
+                  <rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/>
+                  <path d="M6 10h1.5M10 10h1.5M14 10h1.5M17.5 10H18M6 14h12" stroke-linecap="round"/>
+                </svg>
               </button>
             </div>
 
             <!-- Active Listening / Guided footer (Speaker + Keyboard + Stop) -->
             <div class="footer-listening hidden" id="footer-listening">
               <button type="button" class="icon-circle-btn" id="speaker-toggle-btn" title="Read guidance aloud">
-                🔊
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#334155" stroke-width="2">
+                  <path d="M11 5L6 9H3v6h3l5 4V5z" fill="#334155" stroke="none"/>
+                  <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke-linecap="round"/>
+                </svg>
               </button>
               <button type="button" class="kbd-btn" id="kbd-toggle-btn-2" title="Type a question">
-                ⌨️
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#475569" stroke-width="1.8">
+                  <rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/>
+                  <path d="M6 10h1.5M10 10h1.5M14 10h1.5M17.5 10H18M6 14h12" stroke-linecap="round"/>
+                </svg>
               </button>
               <button type="button" class="stop-fab" id="stop-listen-btn" title="Stop guided session">
-                ■
+                <span class="stop-square"></span>
               </button>
             </div>
           </div>
         </aside>
-      </div>
-
-      <!-- COMPLETION CELEBRATION MODAL (Panel 4) -->
-      <div class="modal-overlay hidden" id="completion-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="modal-card">
-          <div class="modal-check-wrap" aria-hidden="true">
-            <span class="sparkle s1">✦</span>
-            <span class="sparkle s2">✦</span>
-            <div class="modal-check-circle">✓</div>
-          </div>
-          <h2 id="modal-title">You're all set!</h2>
-          <p>You can now easily navigate UUCMS with the help of your AI assistant.</p>
-          <button type="button" class="modal-got-it-btn" id="modal-got-it-btn">Got it!</button>
-        </div>
       </div>
     </div>
   </div>
