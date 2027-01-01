@@ -55,8 +55,8 @@
       "id": "qa-07",
       "module": "Module 1: Registration & Login",
       "question": "My UUCMS account is blocked after 5 unsuccessful login attempts. How do I unblock it?",
-      "keywords": ["blocked", "account blocked", "5 attempts", "unblock", "locked", "unsuccessful"],
-      "answer": "UUCMS automatically blocks an account after 5 wrong password attempts. To unblock it:\n1. Click 'Forgot Password? Click Here' on the Student Login box.\n2. Select 'Student' and 'Yes' for Indian citizen, then click 'Next'.\n3. Enter your UUCMS User Name and Captcha, then click 'Next'.\n4. Create a new password (at least 12 characters with uppercase, lowercase, number, and special character) and click 'Next'.\n5. Enter the OTP sent to your registered mobile number and click 'Submit'. Your account will be unlocked immediately."
+      "keywords": ["blocked", "account blocked", "5 attempts", "unblock", "locked", "unsuccessful", "parihara"],
+      "answer": "UUCMS automatically blocks an account after 5 wrong password attempts. To unblock it:\n1. Click 'Forgot Password? Click Here' on the Student Login box.\n2. Select 'Student' and 'Yes' for Indian citizen, then click 'Next'.\n3. Enter your UUCMS User Name and Captcha, then click 'Next'.\n4. Create a new password (at least 12 characters with uppercase, lowercase, number, and special character) and click 'Next'.\n5. Enter the OTP sent to your registered mobile number (expires in 3 minutes) and click 'Submit'. Your account will be unlocked immediately."
     },
     {
       "id": "qa-08",
@@ -358,6 +358,41 @@
       "question": "How do I apply for a supplementary or backlog examination on UUCMS?",
       "keywords": ["supplementary", "backlog", "repeat exam", "arrear"],
       "answer": "1. Log in to UUCMS and open 'Exam' -> 'Exam Applications'.\n2. Select the Supplementary / Repeat Exam notification when active.\n3. Verify the backlog paper codes listed, check the per-paper supplementary fee, click 'Proceed to Pay', and download your receipt."
+    },
+    {
+      "id": "qa-51",
+      "module": "Module 1: Registration & Login",
+      "question": "Can I reuse the same ODP if I log out and log in again on the same day?",
+      "keywords": ["reuse odp", "same odp", "same day", "log in again", "multiple times", "tomorrow", "yesterday"],
+      "answer": "Yes. Your UUCMS One Day Passcode (ODP) stays valid for the entire day until 11:59:59 PM (midnight). If you log out and log back in on the same day, enter the same ODP without clicking Resend. Starting the next day (after midnight), yesterday's ODP expires and you will need a new ODP."
+    },
+    {
+      "id": "qa-52",
+      "module": "Module 1: Registration & Login",
+      "question": "How do I change my UUCMS password even if my account is not blocked?",
+      "keywords": ["change uucms password", "change password", "update password", "forgotpassword"],
+      "answer": "1. Open the UUCMS login page and click 'Forgot Password? Click Here' (https://uucms.karnataka.gov.in/Contact/ForgotPassword).\n2. Select Profile User Type 'Student' and 'Yes' for 'Are you Indian?', then click 'Next'.\n3. Enter your UUCMS Registration Number and Captcha, then click 'Next'.\n4. Enter and confirm your new 12+ character password (uppercase, lowercase, number, and special character) and click 'Next'.\n5. Enter the OTP sent to your registered mobile number (valid for 3 minutes) and click 'Submit'. You will see 'OTP verification and password updated successfully'."
+    },
+    {
+      "id": "qa-53",
+      "module": "Module 1: Registration & Login",
+      "question": "How long is the password reset OTP valid on UUCMS and what if it expires?",
+      "keywords": ["otp expires", "3 minutes", "03:00", "resend otp", "password reset otp"],
+      "answer": "On the UUCMS Password Reset screen, the OTP expires in 3 minutes (03:00 timer shown on screen). If it expires or does not arrive, click the 'Resend OTP' button (available after the countdown) and enter the newest OTP."
+    },
+    {
+      "id": "qa-54",
+      "module": "Module 7: Troubleshooting & Support",
+      "question": "Where can I download the official UUCMS Students Manual?",
+      "keywords": ["students manual", "download manual", "user manual", "admission manual", "college manual"],
+      "answer": "On the UUCMS login page (https://uucms.karnataka.gov.in/Login/Index_Eng), select the 'Student' tab and click 'Download Students Manual' below the Login button. College staff can find 'Admission Manual', 'College Manual', and 'Academics Manual' under the 'College/PG Center' tab."
+    },
+    {
+      "id": "qa-55",
+      "module": "Module 1: Registration & Login",
+      "question": "What does the 'Re-Submit' / 'Re-Send' button on the UUCMS ODP screen do?",
+      "keywords": ["re-submit", "re-send", "odp button", "90 seconds", "barthilla"],
+      "answer": "On the UUCMS Enter One Day Passcode (ODP) screen, 'Re-Send' / 'Re-Submit' requests a fresh ODP SMS to your registered mobile number. UUCMS allows clicking Resend after 90 seconds if the first SMS was delayed or missed."
     }
   ]
 }

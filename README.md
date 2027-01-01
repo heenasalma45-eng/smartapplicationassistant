@@ -4,7 +4,7 @@ An AI-powered live website navigation, application form guidance, and academic r
 
 ## Project Structure (Separated Backend & Frontend)
 
-- **Backend (`backend/` + `run_backend.py`)**: Pure Python 3 standard-library HTTP JSON API server (`http://127.0.0.1:8000`), SQLite persistence, PII/Captcha redaction verifier, reminder engine, UUCMS workflow analyzer, trainable TF-IDF + BM25 Q&A RAG model (`backend/qa_trainer.py` trained on 50 UUCMS Q&A pairs in `backend/knowledge_base/uucms_qa_dataset.json`), and multimodal LLM gateway (offline heuristic + optional `GEMINI_API_KEY` / `OPENAI_API_KEY`).
+- **Backend (`backend/` + `run_backend.py`)**: Pure Python 3 standard-library HTTP JSON API server (`http://127.0.0.1:8000`), SQLite persistence, PII/Captcha redaction verifier, reminder engine, UUCMS workflow analyzer, trainable TF-IDF + BM25 Q&A RAG model (`backend/qa_trainer.py` trained on 55 UUCMS Q&A pairs in `backend/knowledge_base/uucms_qa_dataset.json`), and multimodal LLM gateway (offline heuristic + optional `GEMINI_API_KEY` / `OPENAI_API_KEY`).
 - **Frontend (`frontend/` + `run_frontend.py`)**: Standalone web application server (`http://127.0.0.1:3000`) serving the UUCMS Assistant dashboard UI (`index.html`, `portal.css`, `portal.js`) and Google Meet–style Live Screen Viewing Window.
 - **Browser Extension (`extension/`)**: Zero-build Chrome/Edge Manifest V3 extension (Side Panel UI, Content Script DOM extractor + PII redactor + visual highlighter, Background Service Worker).
 - **Tests (`tests/`)**: Unit & API/frontend integration tests.

@@ -280,12 +280,24 @@ class ApiIntegrationTests(unittest.TestCase):
         self.assertIn("12 characters", a2["answer"])
         self.assertIn("Forgot Password", a2["answer"])
 
-        # Video 3: ODP not received
+        # Video 3: ODP not received & same-day reuse & Students Manual
         _, a3 = self._req("POST", "/api/v1/guidance/chat", {
             "question": "One day passcode ODP SMS is not coming on mobile",
             "dom_elements": [],
         })
         self.assertIn("90 seconds", a3["answer"])
+
+        _, a3b = self._req("POST", "/api/v1/guidance/chat", {
+            "question": "Can I reuse the same ODP when logging in again on the same day?",
+            "dom_elements": [],
+        })
+        self.assertIn("11:59:59 PM", a3b["answer"])
+
+        _, a3c = self._req("POST", "/api/v1/guidance/chat", {
+            "question": "Where can I download the UUCMS Students Manual?",
+            "dom_elements": [],
+        })
+        self.assertIn("Download Students Manual", a3c["answer"])
 
         # Live incremental Q&A training
         tr_status, tr = self._req("POST", "/api/v1/qa/train", {
