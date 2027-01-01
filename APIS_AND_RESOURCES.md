@@ -22,6 +22,8 @@ Implemented in [backend/server.py](file:///home/sophia77/SmartApplicationAssista
 | `POST` | `/api/v1/guidance/analyze` | Analyzes visible DOM elements and/or ephemeral `screenshot_base64`; enforces `permission_granted`; returns next-step guidance. | `AssistantRequestHandler.do_POST` |
 | `POST` | `/api/v1/guidance/chat` | Answers natural-language user queries grounded in current screen, UUCMS guide, or past activities. | `AssistantRequestHandler.do_POST` |
 | `POST` | `/api/v1/guidance/feedback` | Records user feedback (`helpful`, `unclear`, `none`) for a `step_id`. | `AssistantRequestHandler.do_POST` |
+| `GET` | `/api/v1/qa/dataset` | Returns trained Q&A model metadata (`num_records`, `vocab_size`, `eval_metrics`) and UUCMS Q&A pairs. | `AssistantRequestHandler.do_GET` |
+| `POST` | `/api/v1/qa/train` | Adds custom Q&A training pairs and retrains the TF-IDF + BM25 retrieval model (`qa_trainer.py`). | `AssistantRequestHandler.do_POST` |
 | `GET` | `/api/v1/activities` | Lists saved completed procedures (supports `?portal_domain=` and `?category=` filters). | `AssistantRequestHandler.do_GET` |
 | `POST` | `/api/v1/activities` | Saves a completed procedure and optionally creates an annual next-cycle reminder. | `AssistantRequestHandler.do_POST` |
 | `GET` | `/api/v1/reminders` | Lists scheduled/completed reminders enriched with `days_remaining`, `urgency`, and `should_notify` (supports `?status=`). | `AssistantRequestHandler.do_GET` |

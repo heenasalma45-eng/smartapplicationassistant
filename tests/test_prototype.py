@@ -13,7 +13,7 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 from backend import db, redaction
-from backend.server import AssistantRequestHandler
+from backend.server import LLM, AssistantRequestHandler
 from frontend.server import FrontendRequestHandler
 
 
@@ -66,8 +66,14 @@ class ApiIntegrationTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls._tmpdir = tempfile.TemporaryDirectory()
         cls._db_path = Path(cls._tmpdir.name) / "test_assistant.db"
+        cls._custom_qa_path = Path(cls._tmpdir.name) / "test_custom_qa.json"
+        cls._qa_model_path = Path(cls._tmpdir.name) / "test_qa_model.json"
         os.environ["SAA_DB_PATH"] = str(cls._db_path)
+        os.environ["SAA_CUSTOM_QA_PATH"] = str(cls._custom_qa_path)
+        os.environ["SAA_QA_MODEL_PATH"] = str(cls._qa_model_path)
         os.environ["SAA_QUIET"] = "1"
+        LLM.qa_retriever.model_path = cls._qa_model_path
+        LLM.qa_retriever._model = None
         db.init_db(cls._db_path, seed_demo=True)
 
         cls.server = ThreadingHTTPServer(("127.0.0.1", 0), AssistantRequestHandler)
@@ -82,6 +88,8 @@ class ApiIntegrationTests(unittest.TestCase):
         cls.server.server_close()
         cls._tmpdir.cleanup()
         os.environ.pop("SAA_DB_PATH", None)
+        os.environ.pop("SAA_CUSTOM_QA_PATH", None)
+        os.environ.pop("SAA_QA_MODEL_PATH", None)
 
     def _req(self, method: str, path: str, body: dict | None = None) -> tuple[int, dict]:
         data = json.dumps(body).encode("utf-8") if body is not None else None
@@ -249,7 +257,55 @@ class ApiIntegrationTests(unittest.TestCase):
         )
         self.assertEqual(q_status, 200)
         self.assertIn("Check Payment Status", q_resp["answer"])
-        self.assertEqual(q_resp["grounded_in"], "uucms_workflow_guide")
+        self.assertEqual(q_resp["grounded_in"], "trained_uucms_qa")
+
+    def test_qa_model_training_and_video_knowledge_retrieval(self) -> None:
+        st, ds = self._req("GET", "/api/v1/qa/dataset")
+        self.assertEqual(st, 200)
+        self.assertGreaterEqual(ds["num_records"], 50)
+        self.assertGreaterEqual(ds["eval_metrics"]["dataset_top1_accuracy"], 0.95)
+
+        # Video 1: Principal approval
+        _, a1 = self._req("POST", "/api/v1/guidance/chat", {
+            "question": "My course registration is approval pending, how does principal approve it?",
+            "dom_elements": [],
+        })
+        self.assertIn("Course Selection Approval", a1["answer"])
+
+        # Video 2: 5-attempt Account Blocked
+        _, a2 = self._req("POST", "/api/v1/guidance/chat", {
+            "question": "My UUCMS account got blocked after 5 wrong password tries",
+            "dom_elements": [],
+        })
+        self.assertIn("12 characters", a2["answer"])
+        self.assertIn("Forgot Password", a2["answer"])
+
+        # Video 3: ODP not received
+        _, a3 = self._req("POST", "/api/v1/guidance/chat", {
+            "question": "One day passcode ODP SMS is not coming on mobile",
+            "dom_elements": [],
+        })
+        self.assertIn("90 seconds", a3["answer"])
+
+        # Live incremental Q&A training
+        tr_status, tr = self._req("POST", "/api/v1/qa/train", {
+            "qa_pairs": [
+                {
+                    "module": "Module 2: Profile & Admission",
+                    "question": "How do I apply for UUCMS migration certificate?",
+                    "answer": "Log in to UUCMS -> Student Services -> Migration Certificate Request, verify fee, and submit.",
+                }
+            ]
+        })
+        self.assertEqual(tr_status, 200)
+        self.assertEqual(tr["status"], "trained")
+        self.assertGreaterEqual(tr["num_records"], 51)
+
+        _, a4 = self._req("POST", "/api/v1/guidance/chat", {
+            "question": "How to get migration certificate on UUCMS?",
+            "dom_elements": [],
+        })
+        self.assertIn("Migration Certificate Request", a4["answer"])
 
     def test_generic_live_screen_share_without_uucms(self) -> None:
         fake_jpeg_b64 = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP///w=="

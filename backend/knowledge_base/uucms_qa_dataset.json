@@ -1,0 +1,363 @@
+{
+  "version": "1.0",
+  "system_name": "Smart Application Assistant for UUCMS",
+  "portal_url": "https://uucms.karnataka.gov.in/Login/Index_Eng",
+  "helpdesk": {
+    "technical_phone": "080-24411500 (10 AM - 5:30 PM)",
+    "technical_email": "uucms.helpdesk@karnataka.gov.in",
+    "payment_phones": "+91-822-24994308, +91-822-49542395",
+    "payment_email": "info_ndml@ndml.in"
+  },
+  "qa_pairs": [
+    {
+      "id": "qa-01",
+      "module": "Module 1: Registration & Login",
+      "question": "What is UUCMS?",
+      "keywords": ["uucms", "meaning", "unified university", "karnataka", "portal"],
+      "answer": "UUCMS stands for Unified University and College Management System, an online portal developed by the Department of Higher Education, Government of Karnataka (https://uucms.karnataka.gov.in/Login/Index_Eng) to manage admissions, course registrations, attendance, exams, results, and academic fees."
+    },
+    {
+      "id": "qa-02",
+      "module": "Module 1: Registration & Login",
+      "question": "How do I log in to UUCMS?",
+      "keywords": ["login", "log in", "sign in", "student login", "credentials"],
+      "answer": "1. Open https://uucms.karnataka.gov.in/Login/Index_Eng.\n2. Select the 'Student' option.\n3. Enter your registered UUCMS Username / Registration Number and Password yourself.\n4. Enter the security Captcha displayed on screen.\n5. Click 'Log In'.\n6. If prompted, enter the One Day Passcode (ODP) sent to your registered mobile number and click Submit."
+    },
+    {
+      "id": "qa-03",
+      "module": "Module 1: Registration & Login",
+      "question": "How do I register on UUCMS as a new student?",
+      "keywords": ["register", "new user", "new candidate", "registration", "signup", "admission"],
+      "answer": "1. Open the official UUCMS login page (https://uucms.karnataka.gov.in/Login/Index_Eng).\n2. Select 'Student' and click 'New Candidate Registration?' (or 'New Users? Register Here').\n3. Enter your basic details (name, date of birth, mobile number, email, and qualifying exam details).\n4. Verify via OTP and create your login credentials. Always double-check details before submitting."
+    },
+    {
+      "id": "qa-04",
+      "module": "Module 1: Registration & Login",
+      "question": "I forgot my password. What should I do?",
+      "keywords": ["forgot password", "reset password", "password recovery", "change password"],
+      "answer": "1. On the UUCMS Login page, select 'Student' and click 'Forgot Password? Click Here'.\n2. Choose Profile User Type 'Student', answer 'Are you Indian?', and click 'Next'.\n3. Enter your UUCMS Username / Registration Number and Captcha, then click 'Next'.\n4. After 'User Validated', enter a new password (minimum 12 characters, with at least 1 uppercase, 1 lowercase, 1 number, and 1 special character).\n5. Enter the OTP sent to your registered mobile/email and click 'Submit'. If recovery fails, contact your college administrator."
+    },
+    {
+      "id": "qa-05",
+      "module": "Module 1: Registration & Login",
+      "question": "I forgot my UUCMS username. How can I recover it?",
+      "keywords": ["forgot username", "user id", "registration number", "recover username"],
+      "answer": "1. Open the UUCMS Login page.\n2. Click the 'Forgot Username' link below the Login button.\n3. Enter your registered details and Captcha as prompted to retrieve your UUCMS Username, or check your admission receipt / contact your college office."
+    },
+    {
+      "id": "qa-06",
+      "module": "Module 1: Registration & Login",
+      "question": "Why is Captcha required on UUCMS and can the AI solve it?",
+      "keywords": ["captcha", "security code", "solve captcha", "enter captcha"],
+      "answer": "Captcha verifies that a real student (not an automated bot) is logging in or resetting a password. For your security, the AI assistant never reads or bypasses Captchas — please type the characters shown on screen yourself."
+    },
+    {
+      "id": "qa-07",
+      "module": "Module 1: Registration & Login",
+      "question": "My UUCMS account is blocked after 5 unsuccessful login attempts. How do I unblock it?",
+      "keywords": ["blocked", "account blocked", "5 attempts", "unblock", "locked", "unsuccessful"],
+      "answer": "UUCMS automatically blocks an account after 5 wrong password attempts. To unblock it:\n1. Click 'Forgot Password? Click Here' on the Student Login box.\n2. Select 'Student' and 'Yes' for Indian citizen, then click 'Next'.\n3. Enter your UUCMS User Name and Captcha, then click 'Next'.\n4. Create a new password (at least 12 characters with uppercase, lowercase, number, and special character) and click 'Next'.\n5. Enter the OTP sent to your registered mobile number and click 'Submit'. Your account will be unlocked immediately."
+    },
+    {
+      "id": "qa-08",
+      "module": "Module 1: Registration & Login",
+      "question": "What are the password rules when resetting my UUCMS password?",
+      "keywords": ["password rules", "12 characters", "special character", "new password"],
+      "answer": "When resetting your UUCMS password, it must follow these rules:\n• Minimum 12 characters\n• At least 1 uppercase letter and 1 lowercase letter\n• At least 1 number and 1 special character (e.g., !@#$%^&*()-_+=)\n• Avoid common reserved words like welcome, admin, test, principal, college, temp, demo, null, or void."
+    },
+    {
+      "id": "qa-09",
+      "module": "Module 1: Registration & Login",
+      "question": "What is ODP (One Day Passcode) in UUCMS?",
+      "keywords": ["odp", "one day passcode", "temporary passcode", "otp login"],
+      "answer": "ODP stands for One Day Passcode. It is a temporary security code sent to your registered mobile number after you enter your UUCMS Username, Password, and Captcha. One ODP remains valid until midnight (11:59:59 PM) of the same day, so you can reuse the same ODP if you log in multiple times that day."
+    },
+    {
+      "id": "qa-10",
+      "module": "Module 1: Registration & Login",
+      "question": "One Day Passcode (ODP) or OTP is not received on my mobile during UUCMS login. How do I solve this?",
+      "keywords": ["odp not received", "one day passcode", "otp not received", "not coming", "odp not coming", "sms", "resend odp", "90 seconds"],
+      "answer": "1. Wait at least 90 seconds on the ODP screen and click 'Re-Send' / 'Resend ODP' (first-time requests sometimes need one resend).\n2. Make sure your registered SIM/mobile number is active and has SMS network.\n3. If you do not know which mobile number receives your ODP, click 'Forgot Password?' -> 'Student' -> enter your UUCMS Username and Captcha -> UUCMS will show the masked registered mobile digits (e.g., 974*****742) on the OTP prompt.\n4. If that number is inactive or wrong, contact your college office to update your mobile number."
+    },
+    {
+      "id": "qa-11",
+      "module": "Module 1: Registration & Login",
+      "question": "How can I check which mobile number is registered in my UUCMS account?",
+      "keywords": ["which mobile", "registered mobile", "phone number", "check mobile"],
+      "answer": "On the UUCMS login page, click 'Forgot Password? Click Here', select 'Student', enter your UUCMS Registration Number and Captcha, and proceed to the validation/OTP step. The popup displays the partial digits of your registered mobile number (e.g., 974*****742). Remember to cancel if you don't want to change your password, or complete the reset if needed."
+    },
+    {
+      "id": "qa-12",
+      "module": "Module 1: Registration & Login",
+      "question": "Why is my UUCMS login not working?",
+      "keywords": ["login not working", "unable to log in", "invalid credentials", "login error"],
+      "answer": "Check these items:\n1. Ensure the 'Student' tab/radio option is selected (not University or College/PG Center).\n2. Verify your UUCMS Registration Number and Password (passwords are case-sensitive; do not exceed 5 failed tries or your account will block).\n3. Refresh and carefully re-type the Captcha.\n4. If still failing, use 'Forgot Password?' or contact your college administrator."
+    },
+    {
+      "id": "qa-13",
+      "module": "Module 2: Profile & Admission",
+      "question": "What can I find on the UUCMS Student Dashboard?",
+      "keywords": ["dashboard", "home page", "student dashboard", "activities", "view activities"],
+      "answer": "After logging in, your UUCMS Dashboard ('View Activities') gives access to your Profile & Admission Details, Upload Photo & Signature, Upload Documents, Admission Updates, Apply For Honours, Academics (Course/Subject Registration & Attendance), Examination, Results, Fee Details, and Notifications."
+    },
+    {
+      "id": "qa-14",
+      "module": "Module 2: Profile & Admission",
+      "question": "Where can I find my personal and profile details in UUCMS?",
+      "keywords": ["profile", "personal details", "student profile", "edit profile"],
+      "answer": "Log into your UUCMS Student Dashboard and open 'Profile' or 'View My Admission Details'. Review your name, date of birth, category, contact details, and academic enrollment carefully. If anything is incorrect, notify your college office before exams or scholarship verification."
+    },
+    {
+      "id": "qa-15",
+      "module": "Module 2: Profile & Admission",
+      "question": "Where can I find my admission details and check my admission status?",
+      "keywords": ["admission details", "admission status", "application status", "admission updates"],
+      "answer": "1. Log in to your UUCMS Student account.\n2. On the Dashboard ('View Activities'), click 'View My Admission Details' or 'Admission Updates'.\n3. You can view your allotted college, program, scheme, and current college/university approval status."
+    },
+    {
+      "id": "qa-16",
+      "module": "Module 2: Profile & Admission",
+      "question": "How do I upload my photo and signature on UUCMS?",
+      "keywords": ["upload photo", "signature", "photo and signature", "image size"],
+      "answer": "1. Log in to your UUCMS Student Dashboard.\n2. Click 'Upload My Photo and Signature' on the dashboard.\n3. Check the exact file format (usually JPG/JPEG) and maximum file size/dimensions displayed on the portal.\n4. Upload clear passport-style photo and signature files, preview them, and save. Always verify they display properly."
+    },
+    {
+      "id": "qa-17",
+      "module": "Module 2: Profile & Admission",
+      "question": "How do I upload documents and why does document upload fail?",
+      "keywords": ["upload documents", "document upload failed", "pdf", "certificates"],
+      "answer": "1. Open 'Upload Documents' from your UUCMS Dashboard.\n2. Ensure each file matches the exact format (PDF/JPG) and size limit shown next to the field.\n3. If upload fails: compress or rename the file (avoid special characters in the filename), verify your internet connection, or try Google Chrome/Edge."
+    },
+    {
+      "id": "qa-18",
+      "module": "Module 2: Profile & Admission",
+      "question": "Where do I enter or check my bank details in UUCMS?",
+      "keywords": ["bank details", "bank account", "ifsc", "bank information"],
+      "answer": "Open your Student Profile / Admission section in UUCMS to check the Bank Details tab if enabled for your program. Always enter your own active bank account and IFSC code directly and verify carefully — never share bank details in public chats."
+    },
+    {
+      "id": "qa-19",
+      "module": "Module 3: Academic Activities",
+      "question": "How can I register for my courses and subjects on UUCMS?",
+      "keywords": ["course registration", "subject registration", "register subjects", "nep", "sep", "cbcs"],
+      "answer": "1. Log in to your UUCMS Student account.\n2. Click 'Academics' in the top menu and select 'Course Registration' (or 'Student Course Details').\n3. Choose your Scheme (NEP / SEP / CBCS) and current Term / Semester.\n4. Review auto-populated core papers and select your Open Electives / Skill Enhancement subjects according to your department guidelines.\n5. Verify every subject carefully, click 'Save', and submit for college approval."
+    },
+    {
+      "id": "qa-20",
+      "module": "Module 3: Academic Activities",
+      "question": "My course registration shows approval pending. Who approves it and how?",
+      "keywords": ["approval pending", "course selection approval", "principal", "approve course"],
+      "answer": "After a student saves and submits Course Registration, it must be approved by the college.\n• College / Principal Workflow: Log in as College/Principal -> Academics -> Course Selection Approval -> select Academic Year, Program Level (e.g., UG), and Program Name -> click 'View' -> click 'Approve' for pending students and 'Submit'.\nIf your status stays pending past the deadline, contact your college office."
+    },
+    {
+      "id": "qa-21",
+      "module": "Module 3: Academic Activities",
+      "question": "Where can I check my attendance on UUCMS?",
+      "keywords": ["attendance", "check attendance", "attendance missing", "percentage"],
+      "answer": "1. Log in to your UUCMS Student account.\n2. Open the 'Academics' section.\n3. Select 'Attendance' (if enabled by your college/university).\n4. Choose the semester and subject details to view your attendance record. If attendance is missing or incorrect, contact your college office or subject faculty."
+    },
+    {
+      "id": "qa-22",
+      "module": "Module 3: Academic Activities",
+      "question": "How do I check my semester and academic details?",
+      "keywords": ["semester details", "academic details", "enrolled subjects", "scheme"],
+      "answer": "Open 'Academics' -> 'Academic Details' or 'Course Registration' after logging into UUCMS. Select your Academic Year and Semester to view your registered program, scheme (NEP/SEP/CBCS), and enrolled subjects."
+    },
+    {
+      "id": "qa-23",
+      "module": "Module 4: Examination Activities",
+      "question": "How do I apply for semester examinations on UUCMS?",
+      "keywords": ["apply exam", "exam application", "semester examination", "exam form"],
+      "answer": "1. Log in to UUCMS.\n2. Click 'Exam' / 'Examination' in the main menu and open 'Exam Applications'.\n3. Select your active examination notification and semester.\n4. Carefully verify your pre-filled appearing subjects, paper codes, personal details, and total fee.\n5. Confirm and proceed to fee payment before the university deadline."
+    },
+    {
+      "id": "qa-24",
+      "module": "Module 4: Examination Activities",
+      "question": "How can I check my submitted exam application status?",
+      "keywords": ["exam application status", "submitted application", "check exam application"],
+      "answer": "1. Log in to UUCMS.\n2. Open 'Exam' -> 'Exam Applications' (or 'Examination Notifications').\n3. Select the semester/exam cycle to see whether your application is Saved, Submitted, Fee Paid, or Pending."
+    },
+    {
+      "id": "qa-25",
+      "module": "Module 4: Examination Activities",
+      "question": "Where can I find my examination timetable and hall ticket?",
+      "keywords": ["timetable", "hall ticket", "admit card", "exam schedule", "exam timetable"],
+      "answer": "1. Log in to UUCMS.\n2. Open the 'Exam' / 'Examination' menu.\n3. Look for 'Exam Timetable' / 'Exam Notifications' to check dates, and 'Hall Tickets' (once released by your university/college after fee approval) to download and print your admit card."
+    },
+    {
+      "id": "qa-26",
+      "module": "Module 4: Examination Activities",
+      "question": "Where can I see examination notifications?",
+      "keywords": ["exam notifications", "exam dates", "exam announcements"],
+      "answer": "You can view examination circulars under 'Exam' -> 'Exam Notifications' or in the 'Notifications / Announcements' section on your UUCMS Student Dashboard."
+    },
+    {
+      "id": "qa-27",
+      "module": "Module 4: Examination Activities",
+      "question": "How do I check my exam fee payment status or fix a pending payment?",
+      "keywords": ["payment status", "pending payment", "transaction status", "student wise transaction", "failed payment"],
+      "answer": "Do NOT pay twice right away if a payment looks pending or failed.\n1. Log in to UUCMS and open the 'Exam' menu.\n2. Select 'Student fee payment transaction details' / 'Student Wise Transaction History'.\n3. Enter your Student ID / USN and click 'Check Payment Status' to sync with the payment gateway.\n4. If it remains failed/unpaid after verification, contact the payment helpline (+91-822-24994308 / info_ndml@ndml.in) or your college office."
+    },
+    {
+      "id": "qa-28",
+      "module": "Module 5: Results & Academic Records",
+      "question": "How can I check my semester results on UUCMS?",
+      "keywords": ["results", "semester results", "grade card", "scorecard", "check results"],
+      "answer": "1. Log in to your UUCMS Student account.\n2. Open the 'Examination' / 'Exam' section (or click 'Check Results' on the dashboard).\n3. Select the 'Results' option if published.\n4. Choose your Semester / Exam Session.\n5. View your published marks, grades, and SGPA/CGPA carefully."
+    },
+    {
+      "id": "qa-29",
+      "module": "Module 5: Results & Academic Records",
+      "question": "Where can I see my internal marks (IA marks)?",
+      "keywords": ["internal marks", "ia marks", "internal assessment", "marks not displayed"],
+      "answer": "1. Log in to UUCMS.\n2. Check 'Academics' or 'Examination' -> 'Internal Assessment / Internal Marks' (availability depends on your university/college).\n3. Select the relevant semester to view faculty-submitted internal marks. If marks are not displayed, check publication notices and contact your college office."
+    },
+    {
+      "id": "qa-30",
+      "module": "Module 5: Results & Academic Records",
+      "question": "How do I check my previous semester results?",
+      "keywords": ["previous results", "past results", "old semester", "previous semester"],
+      "answer": "Open 'Examination' -> 'Results' (or 'Past Exams') in UUCMS, change the Academic Year / Semester dropdown to the earlier term, and view or download your past semester marks card."
+    },
+    {
+      "id": "qa-31",
+      "module": "Module 5: Results & Academic Records",
+      "question": "How do I apply for revaluation or photocopy of answer scripts?",
+      "keywords": ["revaluation", "photocopy", "rechecking", "answer script"],
+      "answer": "1. Log in to UUCMS when your university opens the revaluation window.\n2. Go to 'Exam' / 'Examination' -> look for 'Revaluation / Photocopy Application'.\n3. Select the subject(s), verify the fee amount, submit, pay online, and save your receipt before the deadline."
+    },
+    {
+      "id": "qa-32",
+      "module": "Module 6: Fees & Notifications",
+      "question": "How can I check my fee details and pay fees online?",
+      "keywords": ["fee details", "pay fee", "fee payment", "online payment", "proceed to pay"],
+      "answer": "1. Log in to UUCMS and open 'Exam' / 'Student Services' -> 'Fee Details' or 'Exam Application'.\n2. Verify the fee breakdown (exam fee, marks card fee, backlog fee if any) and payment purpose.\n3. Click 'Proceed to Pay' and choose UPI/QR, Net Banking, or Debit/Credit Card.\n4. Never refresh or click Back while the payment gateway is processing, and always download your receipt afterward."
+    },
+    {
+      "id": "qa-33",
+      "module": "Module 6: Fees & Notifications",
+      "question": "Where can I download my fee payment receipt?",
+      "keywords": ["payment receipt", "download receipt", "challan", "fee receipt"],
+      "answer": "1. Log in to UUCMS.\n2. Open 'Exam' -> 'Exam Applications' or 'Student Fee Payment Transaction Details'.\n3. Locate your successful transaction and click 'Print Receipt' / 'Download Fee Payment Receipt'. Always save a copy for college verification."
+    },
+    {
+      "id": "qa-34",
+      "module": "Module 6: Fees & Notifications",
+      "question": "Where can I find college notifications, announcements, and portal updates?",
+      "keywords": ["notifications", "announcements", "updates", "college notices", "timetable released"],
+      "answer": "On your UUCMS Dashboard, check the 'Notifications', 'Announcements', and 'Updates' sections in the left navigation sidebar for maintenance notices, exam circulars, timetable releases, and library timings."
+    },
+    {
+      "id": "qa-35",
+      "module": "Module 6: Fees & Notifications",
+      "question": "How does UUCMS connect with Karnataka SSP Scholarship?",
+      "keywords": ["scholarship", "ssp", "state scholarship", "rd number", "aadhaar"],
+      "answer": "Karnataka post-matric scholarships are processed on the separate State Scholarship Portal (SSP), which validates your enrollment using your UUCMS Student Registration Number / ID. Make sure your Name, Date of Birth, Category, and Caste/Income RD Numbers in UUCMS match your Aadhaar and SSP records."
+    },
+    {
+      "id": "qa-36",
+      "module": "Module 7: Troubleshooting & Support",
+      "question": "The UUCMS website is not loading or a page is not opening. What should I do?",
+      "keywords": ["website not loading", "page not opening", "slow", "error", "browser"],
+      "answer": "1. Check your internet connection and confirm you are using the official URL: https://uucms.karnataka.gov.in/Login/Index_Eng.\n2. UUCMS works best on an updated desktop Google Chrome or Microsoft Edge browser.\n3. Refresh the page, clear browser cache/pop-up blockers for uucms.karnataka.gov.in, or retry outside scheduled maintenance hours (e.g., 2 AM - 4 AM)."
+    },
+    {
+      "id": "qa-37",
+      "module": "Module 7: Troubleshooting & Support",
+      "question": "Who do I contact for UUCMS technical or payment help?",
+      "keywords": ["helpdesk", "helpline", "contact", "support", "email", "phone"],
+      "answer": "For UUCMS technical queries: call 080-24411500 (10 AM – 5:30 PM) or email uucms.helpdesk@karnataka.gov.in. For online payment/gateway issues: call +91-822-24994308 / +91-822-49542395 or email info_ndml@ndml.in. For missing attendance, marks, or profile corrections, contact your college office."
+    },
+    {
+      "id": "qa-38",
+      "module": "Module 7: Troubleshooting & Support",
+      "question": "What if a UUCMS feature or menu option is missing on my dashboard?",
+      "keywords": ["missing", "unavailable", "not visible", "feature unavailable"],
+      "answer": "The availability and names of features on UUCMS can differ depending on your university, college, course scheme (NEP/SEP/CBCS), and student login status. If an expected feature is unavailable, contact your college office for assistance."
+    },
+    {
+      "id": "qa-39",
+      "module": "Module 7: Troubleshooting & Support",
+      "question": "Can the AI assistant log in, solve Captcha, or submit forms/fees on my behalf?",
+      "keywords": ["auto submit", "pay for me", "type password", "ai submit"],
+      "answer": "No. For your privacy and academic security, the Smart Application Assistant only guides you step by step. It never asks for or stores your password, OTP, or ODP, never solves Captchas, and never submits applications or payments on your behalf. Always verify details yourself before submitting."
+    },
+    {
+      "id": "qa-40",
+      "module": "Module 3: Academic Activities",
+      "question": "How do I apply for Honours in UUCMS?",
+      "keywords": ["honours", "apply for honours", "degree honours"],
+      "answer": "1. Log in to your UUCMS Student Dashboard.\n2. Look for the 'Apply For Honours' button under View Activities (if offered by your university/NEP program).\n3. Review eligibility and subject options, verify details, and submit before the college deadline."
+    },
+    {
+      "id": "qa-41",
+      "module": "Module 1: Registration & Login",
+      "question": "What is the difference between Student login and College/PG Center login on UUCMS?",
+      "keywords": ["student vs college", "principal login", "college login", "role"],
+      "answer": "On the UUCMS login screen, students must select the 'Student' option. 'State Admin', 'University', and 'College/PG Center' are strictly for government, university, and college/principal staff (for example, approving student course registrations)."
+    },
+    {
+      "id": "qa-42",
+      "module": "Module 4: Examination Activities",
+      "question": "What should I check before submitting my examination application?",
+      "keywords": ["before submitting", "verify exam", "check before submit"],
+      "answer": "Before submitting an examination application on UUCMS, carefully verify:\n1. Your current semester and academic scheme\n2. All appearing core, elective, and backlog subject codes\n3. Your photo, signature, and personal spelling\n4. The exact fee breakdown shown on screen."
+    },
+    {
+      "id": "qa-43",
+      "module": "Module 6: Fees & Notifications",
+      "question": "My money was deducted for UUCMS exam fee, but the portal still shows unpaid.",
+      "keywords": ["money deducted", "amount debited", "unpaid", "deducted"],
+      "answer": "Do not make a second payment right away.\n1. Open 'Exam' -> 'Student fee payment transaction details' -> enter your USN/ID -> click 'Check Payment Status' to reconcile with the gateway.\n2. Keep your bank transaction reference/screenshot.\n3. If it remains unresolved after 24–48 hours, email info_ndml@ndml.in or call +91-822-24994308 / +91-822-49542395 and inform your college office."
+    },
+    {
+      "id": "qa-44",
+      "module": "Module 1: Registration & Login",
+      "question": "How long is one UUCMS ODP code valid?",
+      "keywords": ["how long", "odp valid", "validity", "midnight", "expire"],
+      "answer": "A UUCMS One Day Passcode (ODP) is valid until 11:59:59 PM (midnight) on the same day it was sent. The next calendar day, you will receive a new ODP when logging in."
+    },
+    {
+      "id": "qa-45",
+      "module": "Module 2: Profile & Admission",
+      "question": "My name or date of birth is wrong on UUCMS. How do I correct it?",
+      "keywords": ["wrong name", "date of birth", "correction", "spellings", "edit details"],
+      "answer": "Students usually cannot directly alter locked official admission fields like Name or Date of Birth after verification. Contact your college office with supporting SSLC/marks card and Aadhaar documents so the college/university admin can submit a correction."
+    },
+    {
+      "id": "qa-46",
+      "module": "Module 5: Results & Academic Records",
+      "question": "My UUCMS marks or results are not displayed even though my classmates can see theirs.",
+      "keywords": ["marks not displayed", "result not showing", "withheld", "missing result"],
+      "answer": "Check whether your college/university has published results for your exact program/semester and verify that your exam fee status shows paid/approved and attendance/IA marks were submitted. Contact your college examination section for assistance."
+    },
+    {
+      "id": "qa-47",
+      "module": "Module 3: Academic Activities",
+      "question": "Can I change subjects after submitting UUCMS course registration?",
+      "keywords": ["change subject", "edit course", "redo course registration", "modify subject"],
+      "answer": "If your College/Principal has not yet locked or approved the registration (or uses the 'Redo Course Registration' option in Course Selection Approval), contact your college office immediately before the university deadline so they can allow corrections."
+    },
+    {
+      "id": "qa-48",
+      "module": "Module 6: Fees & Notifications",
+      "question": "How do reminders and previous year activity tracking help me on UUCMS?",
+      "keywords": ["reminders", "previous year", "history", "next year", "deadline"],
+      "answer": "When you save a completed workflow (such as Course Registration or Exam Fee Payment) in Smart Application Assistant, it records your steps and schedules smart reminders before the next semester or academic year's deadline so you never miss important dates."
+    },
+    {
+      "id": "qa-49",
+      "module": "Module 7: Troubleshooting & Support",
+      "question": "How do I use the Live Screen Viewing Window with UUCMS?",
+      "keywords": ["live screen", "viewing window", "share screen", "google meet", "guide me"],
+      "answer": "1. Click 'Live Screen' in the top bar of Smart Application Assistant.\n2. Open https://uucms.karnataka.gov.in/Login/Index_Eng in another browser tab.\n3. Click '2. Share Screen (Select UUCMS Tab)' and choose your UUCMS tab.\n4. Click 'Analyze Now' (or enable 'Auto (4s)') so the assistant sees your live UUCMS screen and tells you the exact next step."
+    },
+    {
+      "id": "qa-50",
+      "module": "Module 4: Examination Activities",
+      "question": "How do I apply for a supplementary or backlog examination on UUCMS?",
+      "keywords": ["supplementary", "backlog", "repeat exam", "arrear"],
+      "answer": "1. Log in to UUCMS and open 'Exam' -> 'Exam Applications'.\n2. Select the Supplementary / Repeat Exam notification when active.\n3. Verify the backlog paper codes listed, check the per-paper supplementary fee, click 'Proceed to Pay', and download your receipt."
+    }
+  ]
+}

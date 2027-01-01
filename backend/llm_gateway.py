@@ -9,6 +9,7 @@ import urllib.error
 import urllib.request
 from typing import Any
 
+from .qa_trainer import QARetriever, UUCMS_SYSTEM_PROMPT
 from .uucms_guide import (
     analyze_uucms_dom_or_screen,
     answer_uucms_query,
@@ -28,6 +29,7 @@ class LLMGateway:
     def __init__(self) -> None:
         self.gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
         self.openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
+        self.qa_retriever = QARetriever()
 
     @property
     def provider_name(self) -> str:
@@ -161,7 +163,9 @@ class LLMGateway:
     ) -> dict[str, Any]:
         """Answer user's natural language question grounded in current screen & history."""
         provider, api_key = self._resolve_credentials(override_provider, override_api_key)
-        if provider in {"gemini", "openai"} and api_key and screenshot_base64:
+        rag_hits = self.qa_retriever.retrieve(question, top_k=3)
+
+        if provider in {"gemini", "openai"} and api_key:
             try:
                 return self._call_vision_chat(
                     provider=provider,
@@ -172,13 +176,14 @@ class LLMGateway:
                     dom_elements=dom_elements,
                     past_activities=past_activities,
                     screenshot_base64=screenshot_base64,
+                    rag_context=self.qa_retriever.build_rag_context(question, top_k=3),
                 )
             except Exception:
                 pass
 
         q_lower = question.lower()
 
-        # Check matching visible interactive elements first
+        # 1. Check matching visible interactive elements on current screen first
         tokens = [t for t in re.findall(r"[a-z0-9]+", q_lower) if len(t) > 2 and t not in {
             "where", "can", "find", "the", "what", "how", "this", "that", "for", "with", "does", "mean"
         }]
@@ -208,13 +213,27 @@ class LLMGateway:
                 "grounded_in": "current_screen",
             }
 
-        # Check UUCMS Karnataka workflow guide when in UUCMS context or asking UUCMS questions
+        # 2. Query trained UUCMS Q&A Retrieval Model (TF-IDF + BM25 + Synonym RAG)
+        if rag_hits and rag_hits[0]["confidence"] >= 0.28:
+            top = rag_hits[0]
+            related = [h["question"] for h in rag_hits[1:3]]
+            return {
+                "answer": top["answer"],
+                "target_element_id": None,
+                "grounded_in": "trained_uucms_qa",
+                "module": top["module"],
+                "matched_question": top["question"],
+                "confidence": top["confidence"],
+                "related_questions": related,
+            }
+
+        # 3. Check UUCMS workflow fallback when in UUCMS context or asking UUCMS questions
         if is_uucms_context("", page_title, goal, "", question) or "uucms" in q_lower or "ssp" in q_lower:
             uucms_ans = answer_uucms_query(question, page_title)
             if uucms_ans:
                 return uucms_ans
 
-        # Check past activity history
+        # 4. Check past activity history
         for act in past_activities:
             act_text = f"{act.get('title', '')} {act.get('category', '')} {' '.join(act.get('summary_steps', []))}".lower()
             if any(t in act_text for t in tokens):
@@ -229,7 +248,7 @@ class LLMGateway:
                     "grounded_in": "past_activity",
                 }
 
-        # Check if user is asking about login / navigation prerequisites
+        # 5. Check if user is asking about login / navigation prerequisites
         if any(w in q_lower for w in ("course", "exam", "scholarship", "fee", "payment", "register")):
             login_el = _find_element(dom_elements, ["student login", "login", "sign in"])
             if login_el:
@@ -245,8 +264,8 @@ class LLMGateway:
 
         return {
             "answer": (
-                f"I don't see a direct match for \"{question}\" on the currently visible screen ({page_title or 'unknown'}). "
-                "Try scrolling down or clicking **Analyze Screen** after navigating to your dashboard."
+                f"I don't have exact verified information for \"{question}\" in the current screen or UUCMS knowledge base. "
+                "Please check your college office or contact the UUCMS Helpdesk (080-24411500 / uucms.helpdesk@karnataka.gov.in)."
             ),
             "target_element_id": None,
             "grounded_in": "uncertain",
@@ -596,27 +615,20 @@ class LLMGateway:
         page_title: str,
         dom_elements: list[dict[str, Any]],
         past_activities: list[dict[str, Any]],
-        screenshot_base64: str,
+        screenshot_base64: str | None,
+        rag_context: str = "",
     ) -> dict[str, Any]:
         prompt = (
-            "You are Smart Application Assistant answering a user's question about the currently shared screen. "
-            "Be concise, point to the exact visible button/menu/field and its screen location, and never guess unseen items.\n"
-            f"Goal: {goal}\nPage: {page_title}\nQuestion: {question}"
+            f"{UUCMS_SYSTEM_PROMPT}\n\n"
+            f"Verified UUCMS Knowledge Base Context:\n{rag_context}\n\n"
+            f"Goal: {goal}\nPage: {page_title}\nStudent Question: {question}"
         )
         if provider == "gemini":
-            b64 = screenshot_base64.split(",")[-1]
-            payload = json.dumps(
-                {
-                    "contents": [
-                        {
-                            "parts": [
-                                {"text": prompt},
-                                {"inline_data": {"mime_type": "image/jpeg", "data": b64}},
-                            ]
-                        }
-                    ]
-                }
-            ).encode("utf-8")
+            parts: list[dict[str, Any]] = [{"text": prompt}]
+            if screenshot_base64:
+                b64 = screenshot_base64.split(",")[-1]
+                parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64}})
+            payload = json.dumps({"contents": [{"parts": parts}]}).encode("utf-8")
             url = (
                 "https://generativelanguage.googleapis.com/v1beta/models/"
                 f"gemini-2.5-flash:generateContent?key={api_key}"
@@ -625,21 +637,16 @@ class LLMGateway:
             with urllib.request.urlopen(req, timeout=20) as resp:
                 body = json.loads(resp.read().decode("utf-8"))
             ans = body["candidates"][0]["content"]["parts"][0]["text"]
-            return {"answer": ans, "target_element_id": None, "grounded_in": "vision_screen"}
+            return {"answer": ans, "target_element_id": None, "grounded_in": "rag_vision" if screenshot_base64 else "rag_llm"}
 
-        img = screenshot_base64 if screenshot_base64.startswith("data:") else f"data:image/jpeg;base64,{screenshot_base64}"
+        content: list[dict[str, Any]] = [{"type": "text", "text": prompt}]
+        if screenshot_base64:
+            img = screenshot_base64 if screenshot_base64.startswith("data:") else f"data:image/jpeg;base64,{screenshot_base64}"
+            content.append({"type": "image_url", "image_url": {"url": img}})
         payload = json.dumps(
             {
                 "model": "gpt-4o-mini",
-                "messages": [
-                    {
-                        "role": "user",
-                        "content": [
-                            {"type": "text", "text": prompt},
-                            {"type": "image_url", "image_url": {"url": img}},
-                        ],
-                    }
-                ],
+                "messages": [{"role": "user", "content": content}],
             }
         ).encode("utf-8")
         req = urllib.request.Request(
@@ -651,7 +658,7 @@ class LLMGateway:
         with urllib.request.urlopen(req, timeout=20) as resp:
             body = json.loads(resp.read().decode("utf-8"))
         ans = body["choices"][0]["message"]["content"]
-        return {"answer": ans, "target_element_id": None, "grounded_in": "vision_screen"}
+        return {"answer": ans, "target_element_id": None, "grounded_in": "rag_vision" if screenshot_base64 else "rag_llm"}
 
 
 def _find_element(elements: list[dict[str, Any]], keywords: list[str]) -> dict[str, Any] | None:

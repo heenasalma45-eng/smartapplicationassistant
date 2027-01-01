@@ -87,6 +87,32 @@ class AssistantRequestHandler(BaseHTTPRequestHandler):
             self._send_json(200, row_to_dict(row) if row else {"id": DEFAULT_USER_ID, "display_name": "Heena"})
             return
 
+        if path == "/api/v1/qa/dataset":
+            model = LLM.qa_retriever.get_model()
+            modules = sorted({d["module"] for d in model.get("documents", []) if d.get("module")})
+            pairs = [
+                {
+                    "id": d["id"],
+                    "module": d["module"],
+                    "question": d["question"],
+                    "answer": d["answer"],
+                }
+                for d in model.get("documents", [])
+            ]
+            self._send_json(
+                200,
+                {
+                    "model_type": model.get("model_type"),
+                    "trained_at": model.get("trained_at"),
+                    "num_records": model.get("num_records"),
+                    "vocab_size": model.get("vocab_size"),
+                    "eval_metrics": model.get("eval_metrics"),
+                    "modules": modules,
+                    "qa_pairs": pairs,
+                },
+            )
+            return
+
         if path == "/api/v1/activities":
             domain_filter = (query.get("portal_domain", [""])[0]).strip().lower()
             category_filter = (query.get("category", [""])[0]).strip().lower()
@@ -299,6 +325,25 @@ class AssistantRequestHandler(BaseHTTPRequestHandler):
             self._send_json(200, result)
             return
 
+        if path == "/api/v1/qa/train":
+            new_pairs = body.get("qa_pairs") or []
+            if new_pairs and not isinstance(new_pairs, list):
+                self._send_json(400, {"error": "qa_pairs must be a list of {question, answer, module?}"})
+                return
+            model = LLM.qa_retriever.retrain(new_pairs=new_pairs)
+            self._send_json(
+                200,
+                {
+                    "status": "trained",
+                    "model_type": model.get("model_type"),
+                    "trained_at": model.get("trained_at"),
+                    "num_records": model.get("num_records"),
+                    "vocab_size": model.get("vocab_size"),
+                    "eval_metrics": model.get("eval_metrics"),
+                },
+            )
+            return
+
         if path == "/api/v1/guidance/feedback":
             step_id = str(body.get("step_id", "")).strip()
             feedback = str(body.get("feedback", "")).strip()
@@ -317,6 +362,32 @@ class AssistantRequestHandler(BaseHTTPRequestHandler):
             with get_conn() as conn:
                 row = conn.execute("SELECT * FROM users WHERE id = ?", (DEFAULT_USER_ID,)).fetchone()
             self._send_json(200, row_to_dict(row) if row else {"id": DEFAULT_USER_ID, "display_name": "Heena"})
+            return
+
+        if path == "/api/v1/qa/dataset":
+            model = LLM.qa_retriever.get_model()
+            modules = sorted({d["module"] for d in model.get("documents", []) if d.get("module")})
+            pairs = [
+                {
+                    "id": d["id"],
+                    "module": d["module"],
+                    "question": d["question"],
+                    "answer": d["answer"],
+                }
+                for d in model.get("documents", [])
+            ]
+            self._send_json(
+                200,
+                {
+                    "model_type": model.get("model_type"),
+                    "trained_at": model.get("trained_at"),
+                    "num_records": model.get("num_records"),
+                    "vocab_size": model.get("vocab_size"),
+                    "eval_metrics": model.get("eval_metrics"),
+                    "modules": modules,
+                    "qa_pairs": pairs,
+                },
+            )
             return
 
         if path == "/api/v1/activities":

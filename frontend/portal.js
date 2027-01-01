@@ -825,6 +825,32 @@
           </div>
         </div>
       </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h3>🤖 UUCMS AI Question &amp; Answer Training Model</h3>
+          <span class="time-muted" id="qa-model-stats">Loading model stats...</span>
+        </div>
+        <form id="qa-train-form" class="form-stack">
+          <div class="field-group">
+            <label for="qa-train-mod">Module / Topic</label>
+            <input id="qa-train-mod" type="text" value="Module 7: Troubleshooting & Support" />
+          </div>
+          <div class="field-group">
+            <label for="qa-train-q">Training Question</label>
+            <input id="qa-train-q" type="text" placeholder="e.g. How do I reset my UUCMS password if my account is blocked?" required />
+          </div>
+          <div class="field-group">
+            <label for="qa-train-a">Expected Step-by-Step AI Answer</label>
+            <textarea id="qa-train-a" rows="3" placeholder="1. Click Forgot Password... 2. Enter UUCMS ID & Captcha..." required></textarea>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="submit" class="btn-primary-sm" id="qa-train-btn">Add Q&amp;A &amp; Train Model</button>
+            <button type="button" class="btn-secondary-sm" id="qa-retrain-btn">Retrain &amp; Evaluate</button>
+          </div>
+        </form>
+        <div id="qa-sample-list" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:6px;"></div>
+      </section>
     `;
     document.getElementById("set-save-btn").addEventListener("click", () => {
       state.permissionGranted = document.getElementById("set-perm").checked;
@@ -834,6 +860,63 @@
     });
     document.getElementById("set-open-history").addEventListener("click", () => navigate("history"));
     document.getElementById("set-open-login").addEventListener("click", () => navigate("login"));
+
+    async function refreshQaStats() {
+      const statsEl = document.getElementById("qa-model-stats");
+      const sampleEl = document.getElementById("qa-sample-list");
+      if (!statsEl || !sampleEl) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/v1/qa/dataset`);
+        const data = await res.json();
+        const acc = data.eval_metrics ? Math.round((data.eval_metrics.dataset_top1_accuracy || 0) * 100) : 100;
+        statsEl.textContent = `${data.num_records} Q&A pairs • ${data.vocab_size} vocab • ${acc}% eval accuracy`;
+        sampleEl.innerHTML = "";
+        (data.qa_pairs || []).slice(0, 8).forEach((p) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "btn-secondary-sm";
+          chip.style.fontSize = "11.5px";
+          chip.textContent = p.question;
+          chip.addEventListener("click", () => askAssistant(p.question));
+          sampleEl.appendChild(chip);
+        });
+      } catch (_e) {
+        statsEl.textContent = "Model stats unavailable";
+      }
+    }
+
+    document.getElementById("qa-train-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("qa-train-btn");
+      btn.disabled = true;
+      btn.textContent = "Training...";
+      const q = document.getElementById("qa-train-q").value.trim();
+      const a = document.getElementById("qa-train-a").value.trim();
+      const mod = document.getElementById("qa-train-mod").value.trim();
+      await fetch(`${API_BASE}/api/v1/qa/train`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ qa_pairs: [{ question: q, answer: a, module: mod }] }),
+      });
+      document.getElementById("qa-train-q").value = "";
+      document.getElementById("qa-train-a").value = "";
+      btn.disabled = false;
+      btn.textContent = "Add Q&A & Train Model";
+      await refreshQaStats();
+      showCaption("Trained Q&A model updated with new question & answer!");
+    });
+
+    document.getElementById("qa-retrain-btn").addEventListener("click", async () => {
+      await fetch(`${API_BASE}/api/v1/qa/train`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}),
+      });
+      await refreshQaStats();
+      showCaption("Q&A retrieval model retrained and evaluated.");
+    });
+
+    refreshQaStats();
   }
 
   function renderLogin() {
@@ -1208,7 +1291,11 @@
       }),
     });
     const data = await res.json();
-    state.chatHistory.push({ role: "assistant", text: data.answer || "No answer returned." });
+    let replyText = data.answer || "No answer returned.";
+    if (data.related_questions && data.related_questions.length > 0) {
+      replyText += `\n\nRelated:\n• ${data.related_questions.join("\n• ")}`;
+    }
+    state.chatHistory.push({ role: "assistant", text: replyText });
     renderAssistantPanel();
     if (data.target_element_id && state.mode === "portal") {
       window.SAADomExtractor.highlightElementById(data.target_element_id, "Answer");
